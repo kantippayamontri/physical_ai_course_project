@@ -45,26 +45,32 @@ def episode_rows(root):
     arrays = ["action", "object_position.blue_cup", "object_position.pink_cup"]
     table = pq.read_table(root / "data", columns=["index", "episode_index", "frame_index", "observation.state", *arrays])
     table = table.to_pandas().sort_values("index")
-    assert np.array_equal(table["index"], np.arange(info["total_frames"])) and info["fps"] == 60, root
+    if info["fps"] != 60 or not np.array_equal(table["index"], np.arange(info["total_frames"])):
+        raise ValueError(f"{root}: expected 60 FPS and contiguous global frame indices")
     result = []
     for index, ep in table.groupby("episode_index"):
-        assert index == len(result) and np.array_equal(ep.frame_index, np.arange(len(ep))), (root, index)
+        if index != len(result) or not np.array_equal(ep.frame_index, np.arange(len(ep))):
+            raise ValueError(f"{root}: noncontiguous frame or episode index at episode {index}")
         digest = hashlib.sha256()
         for name, width in zip([*arrays, "observation.state"], (8, 3, 3, 9), strict=True):
             values = np.asarray(np.stack(ep[name]), dtype="<f4")
-            assert values.shape == (len(ep), width) and np.isfinite(values).all(), (root, index, name)
+            if values.shape != (len(ep), width) or not np.isfinite(values).all():
+                raise ValueError(f"{root}: invalid {name} in episode {index}")
             if name in arrays:
                 digest.update(values.tobytes())
         result.append((len(ep), digest.hexdigest()))
-    assert len(result) == info["total_episodes"], root
+    if len(result) != info["total_episodes"]:
+        raise ValueError(f"{root}: the episode count differs from its metadata")
     for camera in ("front", "wrist"):
         n = 0
         for video in sorted((root / "videos" / f"observation.images.{camera}").glob("chunk-*/*.mp4")):
             with av.open(str(video)) as container:
                 stream = container.streams.video[0]
-                assert (stream.width, stream.height, stream.average_rate) == (640, 480, 60), video
+                if (stream.width, stream.height, stream.average_rate) != (640, 480, 60):
+                    raise ValueError(f"{video}: expected 640x480 at 60 FPS")
                 n += sum(1 for _ in container.decode(stream))
-        assert n == len(table), (root, camera, n, len(table))
+        if n != len(table):
+            raise ValueError(f"{root}: {camera} decoded {n} frames for {len(table)} recorded actions")
     return result
 
 
@@ -77,13 +83,17 @@ def check_episode_boundaries(parts, merged, lengths):
         for size in episodes:
             for index in (pos, pos + size - 1):
                 src, dst = part[index], merged[offset + index]
-                assert src["task"] == dst["task"], (part.repo_id, index)
+                if src["task"] != dst["task"]:
+                    raise ValueError(f"{part.repo_id}: task text changed at frame {index}")
                 for key in ("action", "observation.state", "observation.images.front", "observation.images.wrist"):
-                    assert torch.equal(src[key], dst[key]), (part.repo_id, index, key)
+                    if not torch.equal(src[key], dst[key]):
+                        raise ValueError(f"{part.repo_id}: merged {key} differs at frame {index}")
             pos += size
-        assert pos == len(part), part.repo_id
+        if pos != len(part):
+            raise ValueError(f"{part.repo_id}: episode lengths do not sum to its frame count")
         offset += pos
-    assert offset == len(merged)
+    if offset != len(merged):
+        raise ValueError("Merged frame count differs from the sum of source frame counts")
 
 
 def assemble_keyboard_group(group, roots, recorded, all_digests):
@@ -95,10 +105,11 @@ def assemble_keyboard_group(group, roots, recorded, all_digests):
     target = roots[0].with_name(f"cup-{group}-50")
     repo = f"m1461023/{target.name}"
     lengths = [episode_rows(path) for path in roots]
-    assert len(lengths[0]) == (37 if group == "baseline" else 26)
-    assert all(len(e) == 1 for e in lengths[1:])
+    if len(lengths[0]) != (37 if group == "baseline" else 26) or any(len(e) != 1 for e in lengths[1:]):
+        raise ValueError(f"{group}: original or keyboard source episode count differs from the manifest")
     combined = [episode for part in lengths for episode in part]
-    assert len(combined) == 50
+    if len(combined) != 50:
+        raise ValueError(f"{group}: expected 50 episodes, found {len(combined)}")
     dest_index = 0
     for path, episodes in zip(roots, lengths, strict=True):
         for source_index, (size, digest) in enumerate(episodes):
@@ -115,7 +126,8 @@ def assemble_keyboard_group(group, roots, recorded, all_digests):
         else:
             output = Path(work) / "merged"
             merged = merge_datasets(parts, repo, output)
-        assert merged.num_episodes == 50 and episode_rows(output) == combined, target
+        if merged.num_episodes != 50 or episode_rows(output) != combined:
+            raise ValueError(f"{target}: episode count, frame counts or trajectory digests changed in the merge")
         check_episode_boundaries(parts, merged, [[size for size, _ in part] for part in lengths])
         if output != target:
             output.rename(target)

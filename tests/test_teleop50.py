@@ -120,3 +120,29 @@ def test_neutral_keyboard_holds_one_arm_target_and_allows_release():
     pos = device.get_device_state()
     device.reset()
     assert device.get_device_state()[0] != pos[0]
+
+
+def test_merge_checks_missing_video_even_with_python_optimization(tmp_path):
+    import json
+    import subprocess
+    import sys
+
+    import pyarrow as pa
+    import pyarrow.parquet as pq
+
+    (tmp_path / "meta").mkdir()
+    (tmp_path / "meta/info.json").write_text(json.dumps({"total_episodes": 1, "total_frames": 1, "fps": 60}))
+    (tmp_path / "data").mkdir()
+    pq.write_table(pa.table({
+        "index": [0], "episode_index": [0], "frame_index": [0], "observation.state": [[0.] * 9],
+        "action": [[0.] * 8], "object_position.blue_cup": [[0.] * 3], "object_position.pink_cup": [[0.] * 3],
+    }), tmp_path / "data/one.parquet")
+    script = """\
+from pathlib import Path
+import sys
+from experiments.collection_parts import episode_rows
+
+episode_rows(Path(sys.argv[1]))
+"""
+    run = subprocess.run([sys.executable, "-O", "-c", script, str(tmp_path)], capture_output=True, text=True)
+    assert run.returncode != 0 and "front" in run.stderr
