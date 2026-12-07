@@ -1,5 +1,7 @@
-"""Validate camera recordings against the generator log and merge the broader collection."""
+"""Validate camera recordings and assemble independent cup-stacking datasets."""
 import argparse
+import csv
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -8,6 +10,128 @@ from tempfile import TemporaryDirectory
 import av
 import numpy as np
 import pyarrow.parquet as pq
+
+
+def keyboard_sources(rows, root):
+    """Select unique accepted shards and keep the original episode ordering."""
+    sources = {"baseline": [root / "cup-baseline"], "broader": [root / "cup-broader", root / "cup-teleop-targeted-01"]}
+    digests = set()
+    seen = set()
+    accepted = sorted((r for r in rows if r["status"] == "accepted"), key=lambda r: int(r["attempt_id"]))
+    for row in accepted:
+        group = row["dataset"]
+        path = Path(row["raw_path"])
+        expected = root / f"teleop50-{group}-{int(row['attempt_id']):04d}"
+        if group not in sources or path.resolve() != expected.resolve() or path.resolve() in seen:
+            raise ValueError(f"Unexpected or duplicate recording {path}")
+        if not row["digest"] or row["digest"] in digests:
+            raise ValueError(f"Duplicate or missing episode digest for {path}")
+        info = path / "meta/info.json"
+        if not info.is_file() or json.loads(info.read_text())["total_episodes"] != 1:
+            raise ValueError(f"Incomplete recording {path}")
+        if row["graded_pose_seen"] != "1" or row["graded_final_pose"] != "1":
+            raise ValueError(f"Recording did not finish stacked: {path}")
+        sources[group].append(path)
+        digests.add(row["digest"])
+        seen.add(path.resolve())
+    if len(sources["baseline"]) != 14 or len(sources["broader"]) != 25:
+        raise ValueError("Expected 13 new baseline and 23 new broader recordings")
+    return sources
+
+
+def episode_rows(root):
+    """Check the recorded trajectories, hash their contents and count their video frames."""
+    info = json.loads((root / "meta/info.json").read_text())
+    arrays = ["action", "object_position.blue_cup", "object_position.pink_cup"]
+    table = pq.read_table(root / "data", columns=["index", "episode_index", "frame_index", "observation.state", *arrays])
+    table = table.to_pandas().sort_values("index")
+    assert np.array_equal(table["index"], np.arange(info["total_frames"])) and info["fps"] == 60, root
+    result = []
+    for index, ep in table.groupby("episode_index"):
+        assert index == len(result) and np.array_equal(ep.frame_index, np.arange(len(ep))), (root, index)
+        digest = hashlib.sha256()
+        for name, width in zip([*arrays, "observation.state"], (8, 3, 3, 9), strict=True):
+            values = np.asarray(np.stack(ep[name]), dtype="<f4")
+            assert values.shape == (len(ep), width) and np.isfinite(values).all(), (root, index, name)
+            if name in arrays:
+                digest.update(values.tobytes())
+        result.append((len(ep), digest.hexdigest()))
+    assert len(result) == info["total_episodes"], root
+    for camera in ("front", "wrist"):
+        n = 0
+        for video in sorted((root / "videos" / f"observation.images.{camera}").glob("chunk-*/*.mp4")):
+            with av.open(str(video)) as container:
+                stream = container.streams.video[0]
+                assert (stream.width, stream.height, stream.average_rate) == (640, 480, 60), video
+                n += sum(1 for _ in container.decode(stream))
+        assert n == len(table), (root, camera, n, len(table))
+    return result
+
+
+def check_episode_boundaries(parts, merged, lengths):
+    import torch
+
+    offset = 0
+    for part, episodes in zip(parts, lengths, strict=True):
+        pos = 0
+        for size in episodes:
+            for index in (pos, pos + size - 1):
+                src, dst = part[index], merged[offset + index]
+                assert src["task"] == dst["task"], (part.repo_id, index)
+                for key in ("action", "observation.state", "observation.images.front", "observation.images.wrist"):
+                    assert torch.equal(src[key], dst[key]), (part.repo_id, index, key)
+            pos += size
+        assert pos == len(part), part.repo_id
+        offset += pos
+    assert offset == len(merged)
+
+
+def merge_keyboard_50(log):
+    from lerobot.datasets.dataset_tools import merge_datasets
+    from lerobot.datasets.lerobot_dataset import LeRobotDataset
+
+    with log.open(newline="") as f:
+        rows = list(csv.DictReader(f))
+    sources = keyboard_sources(rows, Path("datasets/m1461023"))
+    recorded = {Path(r["raw_path"]).resolve(): r["digest"] for r in rows if r["status"] == "accepted"}
+    all_digests = set()
+    mapping = []
+    for group, roots in sources.items():
+        target = roots[0].with_name(f"cup-{group}-50")
+        repo = f"m1461023/{target.name}"
+        lengths = [episode_rows(path) for path in roots]
+        assert len(lengths[0]) == (37 if group == "baseline" else 26)
+        assert all(len(e) == 1 for e in lengths[1:])
+        combined = [episode for part in lengths for episode in part]
+        assert len(combined) == 50
+        dest_index = 0
+        for path, episodes in zip(roots, lengths, strict=True):
+            for source_index, (size, digest) in enumerate(episodes):
+                if digest in all_digests or recorded.get(path.resolve(), digest) != digest:
+                    raise ValueError(f"Repeated or modified episode {path}/{source_index}")
+                all_digests.add(digest)
+                mapping.append((target.name, dest_index, str(path), source_index, size, digest))
+                dest_index += 1
+        parts = [LeRobotDataset(f"m1461023/{p.name}", root=p) for p in roots]
+        with TemporaryDirectory(dir=target.parent) as work:
+            if target.exists():
+                output = target
+                merged = LeRobotDataset(repo, root=output)
+            else:
+                output = Path(work) / "merged"
+                merged = merge_datasets(parts, repo, output)
+            assert merged.num_episodes == 50 and episode_rows(output) == combined, target
+            check_episode_boundaries(parts, merged, [[size for size, _ in part] for part in lengths])
+            if output != target:
+                output.rename(target)
+        print(f"{target}: verified 50 unique episodes and {len(merged)} frames in each camera", flush=True)
+    dest = log.with_name("sources.csv")
+    temp = dest.with_suffix(".csv.tmp")
+    with temp.open("w", newline="") as out:
+        writer = csv.writer(out)
+        writer.writerow(["dataset", "episode", "source_path", "source_episode", "frames", "digest"])
+        writer.writerows(mapping)
+    temp.replace(dest)
 
 
 def check_recording(root, log, attempts):
@@ -40,7 +164,6 @@ def check_recording(root, log, attempts):
 def merge_broader():
     from lerobot.datasets.dataset_tools import merge_datasets
     from lerobot.datasets.lerobot_dataset import LeRobotDataset
-    import torch
 
     repo = "m1461023/cup-broader"
     target = Path("datasets") / repo
@@ -57,14 +180,7 @@ def merge_broader():
         merged = merge_datasets(parts, repo, output)
         assert merged.num_episodes == sum(p.num_episodes for p in parts)
         assert len(merged) == sum(map(len, parts))
-        offset = 0
-        for part in parts:
-            for index in (0, len(part) - 1):
-                original, result = part[index], merged[offset + index]
-                assert result["task"] == original["task"]
-                for key in ("action", "observation.state", "observation.images.front", "observation.images.wrist"):
-                    assert torch.equal(original[key], result[key]), (part.repo_id, index, key)
-            offset += len(part)
+        check_episode_boundaries(parts, merged, [[len(part)] for part in parts])
         output.rename(target)
     print(f"Merged {merged.num_episodes} successful demonstrations into {target}.")
 
@@ -77,8 +193,12 @@ if __name__ == "__main__":
     check.add_argument("log", type=Path)
     check.add_argument("completed_attempts", type=int)
     sub.add_parser("merge")
+    keyboard = sub.add_parser("merge-keyboard-50")
+    keyboard.add_argument("attempts", type=Path)
     args = parser.parse_args()
     if args.command == "check":
         check_recording(args.dataset, args.log, args.completed_attempts)
+    elif args.command == "merge-keyboard-50":
+        merge_keyboard_50(args.attempts)
     else:
         merge_broader()
