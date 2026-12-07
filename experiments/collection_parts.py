@@ -86,10 +86,44 @@ def check_episode_boundaries(parts, merged, lengths):
     assert offset == len(merged)
 
 
-def merge_keyboard_50(log):
+def assemble_keyboard_group(group, roots, recorded, all_digests):
+    """Stage, verify and install one 50-episode dataset. Return its source map."""
     from lerobot.datasets.dataset_tools import merge_datasets
     from lerobot.datasets.lerobot_dataset import LeRobotDataset
 
+    mapping = []
+    target = roots[0].with_name(f"cup-{group}-50")
+    repo = f"m1461023/{target.name}"
+    lengths = [episode_rows(path) for path in roots]
+    assert len(lengths[0]) == (37 if group == "baseline" else 26)
+    assert all(len(e) == 1 for e in lengths[1:])
+    combined = [episode for part in lengths for episode in part]
+    assert len(combined) == 50
+    dest_index = 0
+    for path, episodes in zip(roots, lengths, strict=True):
+        for source_index, (size, digest) in enumerate(episodes):
+            if digest in all_digests or recorded.get(path.resolve(), digest) != digest:
+                raise ValueError(f"Repeated or modified episode {path}/{source_index}")
+            all_digests.add(digest)
+            mapping.append((target.name, dest_index, str(path), source_index, size, digest))
+            dest_index += 1
+    parts = [LeRobotDataset(f"m1461023/{p.name}", root=p) for p in roots]
+    with TemporaryDirectory(dir=target.parent) as work:
+        if target.exists():
+            output = target
+            merged = LeRobotDataset(repo, root=output)
+        else:
+            output = Path(work) / "merged"
+            merged = merge_datasets(parts, repo, output)
+        assert merged.num_episodes == 50 and episode_rows(output) == combined, target
+        check_episode_boundaries(parts, merged, [[size for size, _ in part] for part in lengths])
+        if output != target:
+            output.rename(target)
+    print(f"{target}: verified 50 unique episodes and {len(merged)} frames in each camera", flush=True)
+    return mapping
+
+
+def merge_keyboard_50(log):
     with log.open(newline="") as f:
         rows = list(csv.DictReader(f))
     sources = keyboard_sources(rows, Path("datasets/m1461023"))
@@ -97,41 +131,15 @@ def merge_keyboard_50(log):
     all_digests = set()
     mapping = []
     for group, roots in sources.items():
-        target = roots[0].with_name(f"cup-{group}-50")
-        repo = f"m1461023/{target.name}"
-        lengths = [episode_rows(path) for path in roots]
-        assert len(lengths[0]) == (37 if group == "baseline" else 26)
-        assert all(len(e) == 1 for e in lengths[1:])
-        combined = [episode for part in lengths for episode in part]
-        assert len(combined) == 50
-        dest_index = 0
-        for path, episodes in zip(roots, lengths, strict=True):
-            for source_index, (size, digest) in enumerate(episodes):
-                if digest in all_digests or recorded.get(path.resolve(), digest) != digest:
-                    raise ValueError(f"Repeated or modified episode {path}/{source_index}")
-                all_digests.add(digest)
-                mapping.append((target.name, dest_index, str(path), source_index, size, digest))
-                dest_index += 1
-        parts = [LeRobotDataset(f"m1461023/{p.name}", root=p) for p in roots]
-        with TemporaryDirectory(dir=target.parent) as work:
-            if target.exists():
-                output = target
-                merged = LeRobotDataset(repo, root=output)
-            else:
-                output = Path(work) / "merged"
-                merged = merge_datasets(parts, repo, output)
-            assert merged.num_episodes == 50 and episode_rows(output) == combined, target
-            check_episode_boundaries(parts, merged, [[size for size, _ in part] for part in lengths])
-            if output != target:
-                output.rename(target)
-        print(f"{target}: verified 50 unique episodes and {len(merged)} frames in each camera", flush=True)
+        mapping.extend(assemble_keyboard_group(group, roots, recorded, all_digests))
     dest = log.with_name("sources.csv")
-    temp = dest.with_suffix(".csv.tmp")
-    with temp.open("w", newline="") as out:
-        writer = csv.writer(out)
-        writer.writerow(["dataset", "episode", "source_path", "source_episode", "frames", "digest"])
-        writer.writerows(mapping)
-    temp.replace(dest)
+    with TemporaryDirectory(dir=dest.parent) as work:
+        temp = Path(work) / dest.name
+        with temp.open("w", newline="") as out:
+            writer = csv.writer(out)
+            writer.writerow(["dataset", "episode", "source_path", "source_episode", "frames", "digest"])
+            writer.writerows(mapping)
+        temp.replace(dest)
 
 
 def check_recording(root, log, attempts):
