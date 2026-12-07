@@ -81,6 +81,7 @@ test:
 		tests/test_external_task_resolver.py \
 		tests/test_rollout_wiring.py \
 		tests/test_cup_trajectory.py \
+		tests/test_teleop50.py \
 		tests/test_object_position_coverage.py \
 		tests/test_rollout_comparison.py \
 		tests/test_image_augmentation_and_object_property.py \
