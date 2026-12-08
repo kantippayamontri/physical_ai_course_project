@@ -15,6 +15,8 @@ Each 50-demonstration dataset met the minimum of two starts in each of four cell
 | Baseline-50 | 37 | 13 | [6/24 (25%)](rollouts/baseline-50-seed42.jsonl) | — |
 | Broader-50 | 26 | 24 | [24/24 (100%)](rollouts/broader-50-seed42.jsonl) | [24/24 (100%)](rollouts/broader-50-seed43.jsonl) |
 
+On 8 December 2026, a fresh public checkout installed both course environments and downloaded the pinned artifacts without credentials. The published Broader-50 checkpoint scored **22/24 (91.7%)** in a repeat of seed 42 on the RTX 4090. All 24 starts were inside the verified pose coverage. Twelve starts had exactly the same logged cup positions, lighting and instruction as the original seed-42 run. All twelve succeeded in both runs. [Grader rollout log](rollouts/broader-50-seed42-grader.jsonl) · [Tested source](https://github.com/kantippayamontri/physical_ai_course_project/tree/3c746d4012728d7bec788fe106652590d4fd6227)
+
 Before adding the targeted demonstrations, the original baseline and broader policies scored 5/24 and 19/24 respectively on seed 42. The original checkpoint and datasets are available in the [earlier experiment](#run-the-original-published-checkpoint).
 
 ## Download the final datasets and checkpoint
@@ -133,14 +135,10 @@ python scripts/store.py compare --store stores/cup-broader --spec my_specs/objec
 
 The 50-episode sets in `datasets/m1461023/cup-baseline-50/` and `datasets/m1461023/cup-broader-50/` include keyboard demonstrations with different durations. The trajectory trainer aligns the final grasp and release to frames 235 and 515 of the original 595-frame trajectory. It interpolates the seven arm targets and holds each recorded gripper command until the next command. Earlier grasp attempts stay in the training examples.
 
-From the repository root in the general environment, verify either downloaded dataset and use its verification JSON to train. Each new checkpoint has its own directory under `outputs/train/`.
+Run the [dataset verification commands](../README.md#verify-the-published-cup-stacking-datasets) to create the JSON for both datasets. From the repository root in the general environment, choose a dataset and fit its policy. Each new checkpoint has its own directory under `outputs/train/`.
 
 ```bash
 run=broader-50  # use baseline-50 for the other dataset
-mkdir -p outputs/evidence/teleop-50
-python scripts/store.py ingest --dataset "datasets/m1461023/cup-$run" --stores stores/teleop-50
-python scripts/store.py verify --store "stores/teleop-50/cup-$run" --spec my_specs/object_pose.ttl \
-    --json "outputs/evidence/teleop-50/cup-$run.json" --format text
 bash experiments/run.sh "$run" train trajectory
 bash experiments/run.sh "$run" rollout trajectory
 bash experiments/run.sh "$run" compare trajectory

@@ -1,6 +1,6 @@
 # Robot Learning from Evaluation Feedback
 
-Kan Tippayamontri’s individual Cup Stacking project tests how the cups’ starting positions affect a learned policy. With 50 demonstrations per dataset, the wrist-camera trajectory model stacked 6 of 24 cups for Baseline-50 and 24 of 24 for Broader-50 on evaluation seed 42. Broader-50 also stacked 24 of 24 on seed 43. [Experiment results and per-trial logs](experiments/README.md#final-cup-stacking-results) · [Hugging Face datasets and checkpoint](experiments/README.md#download-the-final-datasets-and-checkpoint)
+Kan Tippayamontri’s individual Cup Stacking project tests how the cups’ starting positions affect a learned policy. With 50 demonstrations per dataset, Baseline-50 stacked 6/24 cups on seed 42. Broader-50 stacked 24/24 on seeds 42 and 43 and 22/24 in a fresh-checkout repeat on seed 42. [Experiment results and per-trial logs](experiments/README.md#final-cup-stacking-results) · [Hugging Face datasets and checkpoint](experiments/README.md#download-the-final-datasets-and-checkpoint)
 
 This repository provides a simulation-based learning framework for robot manipulation, covering three pick-and-place tasks. It includes tools for recording demonstrations in Isaac Lab using a provided state machine or keyboard teleoperation, verifying collected datasets, training imitation-learning policies with LeRobot, and evaluating trained policies using a provided rollout script.
 
@@ -29,6 +29,25 @@ Isaac Sim needs older packages (NumPy 1.26, PyTorch 2.7) than training does.
 `uv run` inside the simulator shell still uses the general environment, and
 prints a harmless `VIRTUAL_ENV ... does not match` warning. Setup is described
 in [Getting Started §3](docs/getting_started.md#3-step-0-set-up-the-machine).
+
+## Verify the published Cup Stacking datasets
+
+Download the two pinned, 50-demonstration datasets into `datasets/m1461023/` using the [public download commands](experiments/README.md#download-the-final-datasets-and-checkpoint). From the repository root, run the course verifier on both datasets.
+
+```bash
+source .venv/bin/activate
+(
+    set -e
+    mkdir -p outputs/evidence/teleop-50
+    for name in cup-baseline-50 cup-broader-50; do
+        python scripts/store.py ingest --dataset "datasets/m1461023/$name" --stores stores/teleop-50
+        python scripts/store.py verify --store "stores/teleop-50/$name" --spec my_specs/object_pose.ttl \
+            --json "outputs/evidence/teleop-50/$name.json" --format text
+    done
+)
+```
+
+For each dataset, expect 50 episodes, `covered 4/4 cells` for each cup, and `RESULT: coverage spec met`. The JSON files record the checks used by training. The generated coverage figures are under `stores/teleop-50/<dataset>/figures/`. [Official 24-trial evaluation command](experiments/README.md#download-the-final-datasets-and-checkpoint)
 
 ## Pipeline
 
