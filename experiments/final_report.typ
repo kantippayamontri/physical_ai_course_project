@@ -194,7 +194,7 @@ Both collections sampled lamp intensities from 4,500 to 5,500 and colour tempera
 #pagebreak()
 = Work Distribution
 
-Kan Tippayamontri (m1461023) is the sole student contributor and holds 100% of the student responsibility for this individual project. The work covers collection, verification, policy training, evaluation, interpretation and reporting. Codex assisted with implementation, running the experiments and preparing the submission materials. The presentation uses synthesized English narration.
+Kan Tippayamontri (m1461023) is the sole student contributor and holds 100% of the student responsibility for this individual project. The work covers collection, verification, policy training, evaluation, interpretation and reporting. Codex assisted with implementation, running the experiments and preparing the submission materials. Kan will deliver the presentation in English in person.
 
 = Resources
 

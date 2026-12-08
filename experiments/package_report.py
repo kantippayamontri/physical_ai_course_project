@@ -1,11 +1,11 @@
-"""Build the English report and the individual report-and-presentation submission."""
+"""Package the English report for the individual project and its in-person presentation."""
 import hashlib
 import json
 from pathlib import Path
 import re
 import subprocess
 from tempfile import TemporaryDirectory
-from zipfile import ZIP_DEFLATED, ZIP_STORED, ZipFile
+from zipfile import ZIP_DEFLATED, ZipFile
 
 import typst
 
@@ -13,14 +13,6 @@ import typst
 if __name__ == "__main__":
     root = Path(__file__).resolve().parents[1]
     destination = root.parent
-    video = destination / "video.mp4"
-    media = json.loads(subprocess.check_output([
-        "ffprobe", "-v", "error", "-show_entries", "format=duration:stream=codec_type",
-        "-of", "json", video,
-    ]))
-    seconds = float(media["format"]["duration"])
-    assert 0 < seconds <= 15 * 60, seconds
-    assert {"audio", "video"} <= {s["codec_type"] for s in media["streams"]}
     with TemporaryDirectory(dir=destination) as temp:
         pdf = Path(temp) / "report.pdf"
         typst.compile(root / "experiments/final_report.typ", root=str(root), output=pdf)
@@ -41,13 +33,11 @@ if __name__ == "__main__":
         archive = Path(temp) / "m1461023_cp.zip"
         with ZipFile(archive, "w", compression=ZIP_DEFLATED) as out:
             out.write(pdf, "report.pdf")
-            out.write(video, "video.mp4", compress_type=ZIP_STORED)
         with ZipFile(archive) as result:
-            assert result.namelist() == ["report.pdf", "video.mp4"] and result.testzip() is None
-            for artifact in (pdf, video):
-                with result.open(artifact.name) as member, artifact.open("rb") as original:
-                    expected = hashlib.file_digest(original, "sha256").digest()
-                    assert hashlib.file_digest(member, "sha256").digest() == expected
+            assert result.namelist() == ["report.pdf"] and result.testzip() is None
+            with result.open("report.pdf") as member, pdf.open("rb") as original:
+                expected = hashlib.file_digest(original, "sha256").digest()
+                assert hashlib.file_digest(member, "sha256").digest() == expected
         pdf.replace(destination / pdf.name)
         archive.replace(destination / archive.name)
-        print(f"{archive.name}: {pages} report pages, four pinned resources and {seconds:.1f} seconds of presentation.")
+        print(f"Built {archive.name} with a {pages}-page report and verified its contents.")

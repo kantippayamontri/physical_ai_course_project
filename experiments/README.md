@@ -4,7 +4,7 @@ Kan Tippayamontri · m1461023 · individual Entry Level project
 
 The course repository is pinned at `c167fd01ba2182773e3c1ebc9c0231b60b691536`, Isaac Lab at `4df6560e187f2cc66685b41b21b259f4485d0c22`, Isaac Sim at 5.1.0 and LeRobot at 0.4.4. The experiment branch is `entry/cup-stacking`. The public task file is `eval/cup_stacking_eval.py`, SHA-256 `5e9afa822474f600885af7c8a79fa6d0b5988bf34450e8aca6e582d06f6b83cf`.
 
-The individual submission archive, `../m1461023_cp.zip`, contains the English report (`report.pdf`) and narrated presentation (`video.mp4`) at its root.
+The school requires a single English PDF of at most 15 pages, including references and appendices, and an **in-person English presentation of at most 15 minutes**. The talk covers the task, pipeline and method modifications, and key learnings and insights. For the course ZIP format, the report builder places `report.pdf` at the root of `../m1461023_cp.zip`.
 
 ## Run the published checkpoint
 
@@ -123,7 +123,7 @@ The baseline-50 checkpoint stacked 6/24 cups on seed 42. The broader-50 checkpoi
 
 The revisions manifest records both datasets and all six evaluated checkpoints. On two boots the RTX 4090 with the open NVIDIA 580.196.07 kernel module logged a GSP RPC timeout (Xid 119) during collection. The four follow-up evaluations completed with the proprietary module at the same version and GSP firmware disabled. The earlier kernel evidence is in `outputs/setup/gpu-driver580-timeout.log` and `outputs/setup/gpu-second-timeout.log`. The follow-up run log and driver check are in `outputs/setup/public-after-driver.log` and `outputs/setup/gpu-proprietary-public.log`.
 
-Place the recorded English presentation at `../video.mp4` before building. On the experiment workstation, use the saved evidence, Typst report environment and FFmpeg. The builder checks the page count, required headings, identity, four pinned links, presentation duration and audio/video tracks. It verifies both archived files against their originals.
+After updating the report text, figures and public links, build it using the saved evidence and the Typst report environment. The builder checks the page count, section order, student ID and public revision links. It also checks that the ZIP contains a single file, `report.pdf`, whose bytes match the compiled PDF.
 
 ```bash
 source outputs/setup/general-env.sh
