@@ -1,6 +1,6 @@
 # Robot Learning from Evaluation Feedback
 
-Kan Tippayamontri’s individual Cup Stacking project compares two demonstration datasets, an Action Chunking Transformer and a wrist-camera trajectory model. The trajectory model trained on broader starting positions stacked 19 of 24 cups in the original public evaluation. [Results, public downloads and reproduction instructions](experiments/README.md)
+Kan Tippayamontri’s individual Cup Stacking project tests how the cups’ starting positions affect a learned policy. With 50 demonstrations per dataset, the wrist-camera trajectory model stacked 6 of 24 cups for Baseline-50 and 24 of 24 for Broader-50 on evaluation seed 42. Broader-50 also stacked 24 of 24 on seed 43. [Experiment results and per-trial logs](experiments/README.md#final-cup-stacking-results)
 
 This repository provides a simulation-based learning framework for robot manipulation, covering three pick-and-place tasks. It includes tools for recording demonstrations in Isaac Lab using a provided state machine or keyboard teleoperation, verifying collected datasets, training imitation-learning policies with LeRobot, and evaluating trained policies using a provided rollout script.
 

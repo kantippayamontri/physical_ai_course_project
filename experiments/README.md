@@ -2,17 +2,28 @@
 
 Kan Tippayamontri · m1461023 · individual Entry Level project
 
-The course repository is pinned at `c167fd01ba2182773e3c1ebc9c0231b60b691536`, Isaac Lab at `4df6560e187f2cc66685b41b21b259f4485d0c22`, Isaac Sim at 5.1.0 and LeRobot at 0.4.4. The experiment branch is `entry/cup-stacking`. The public task file is `eval/cup_stacking_eval.py`, SHA-256 `5e9afa822474f600885af7c8a79fa6d0b5988bf34450e8aca6e582d06f6b83cf`.
+The course repository is pinned at `c167fd01ba2182773e3c1ebc9c0231b60b691536`, Isaac Lab at `4df6560e187f2cc66685b41b21b259f4485d0c22`, Isaac Sim at 5.1.0 and LeRobot at 0.4.4. The public task file is `eval/cup_stacking_eval.py`, SHA-256 `5e9afa822474f600885af7c8a79fa6d0b5988bf34450e8aca6e582d06f6b83cf`.
 
 The school requires a single English PDF of at most 15 pages, including references and appendices, and an **in-person English presentation of at most 15 minutes**. The talk covers the task, pipeline and method modifications, and key learnings and insights. For the course ZIP format, the report builder places `report.pdf` at the root of `../m1461023_cp.zip`.
 
-## Run the published checkpoint
+## Final Cup Stacking results
+
+Each 50-demonstration dataset met the minimum of two starts in each of four cells for each cup. Codex operated the simulator keyboard with pose feedback for the targeted collection. Each score links to the 24 individual trials from the course evaluator, which allowed 20 seconds per trial. All 48 Broader-50 evaluation starts were inside the verified pose coverage. [Object Poses specification](../my_specs/object_pose.ttl) · [Course evaluator](../eval/cup_stacking_eval.py)
+
+| Trajectory policy | State-machine demos | Keyboard demos | Seed 42 | Seed 43 |
+| --- | ---: | ---: | ---: | ---: |
+| Baseline-50 | 37 | 13 | [6/24 (25%)](rollouts/baseline-50-seed42.jsonl) | — |
+| Broader-50 | 26 | 24 | [24/24 (100%)](rollouts/broader-50-seed42.jsonl) | [24/24 (100%)](rollouts/broader-50-seed43.jsonl) |
+
+Before adding the targeted demonstrations, the original baseline and broader policies scored 5/24 and 19/24 respectively on seed 42. The Hugging Face download commands below use those original dataset and checkpoint revisions.
+
+## Run the original published checkpoint
 
 Clone the project and its pinned Isaac Lab submodule. On a supported Linux/NVIDIA workstation, install the course simulator environment following the [setup guide](../docs/getting_started.md). The commands below use the Hugging Face CLI included in that environment.
 
 ```bash
-git clone --recurse-submodules --branch entry/cup-stacking https://github.com/kantippayamontri/physical-ai26-course-project.git
-cd physical-ai26-course-project
+git clone --recurse-submodules https://github.com/kantippayamontri/physical_ai_course_project.git
+cd physical_ai_course_project
 make install-sim
 source scripts/sim_env.sh
 hf download kantipTH/physical-ai26-cup-broader-trajectory \
@@ -102,12 +113,10 @@ From the repository root, run these commands for either dataset. Each checkpoint
 
 ```bash
 run=broader-50  # use baseline-50 for the other dataset
-rtk proxy bash experiments/run.sh "$run" train trajectory
-rtk proxy bash experiments/run.sh "$run" rollout trajectory
-rtk proxy bash experiments/run.sh "$run" compare trajectory
+bash experiments/run.sh "$run" train trajectory
+bash experiments/run.sh "$run" rollout trajectory
+bash experiments/run.sh "$run" compare trajectory
 ```
-
-The baseline-50 checkpoint stacked 6/24 cups on seed 42. The broader-50 checkpoint stacked 24/24. The earlier checkpoints scored 5/24 and 19/24 respectively. The same broader-50 checkpoint also scored 24/24 on seed 43, with 24 distinct new starts. All 48 broader-50 trials were inside the verified pose coverage. [Training results, checkpoints and rollout logs](../outputs/evidence/teleop-50/training-results.md)
 
 ## Evidence and report
 
