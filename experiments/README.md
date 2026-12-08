@@ -15,7 +15,31 @@ Each 50-demonstration dataset met the minimum of two starts in each of four cell
 | Baseline-50 | 37 | 13 | [6/24 (25%)](rollouts/baseline-50-seed42.jsonl) | — |
 | Broader-50 | 26 | 24 | [24/24 (100%)](rollouts/broader-50-seed42.jsonl) | [24/24 (100%)](rollouts/broader-50-seed43.jsonl) |
 
-Before adding the targeted demonstrations, the original baseline and broader policies scored 5/24 and 19/24 respectively on seed 42. The Hugging Face download commands below use those original dataset and checkpoint revisions.
+Before adding the targeted demonstrations, the original baseline and broader policies scored 5/24 and 19/24 respectively on seed 42. The original checkpoint and datasets are available in the [earlier experiment](#run-the-original-published-checkpoint).
+
+## Download the final datasets and checkpoint
+
+Both datasets contain 50 demonstrations and have a `v3.0` tag for LeRobot. The model includes the weights, configuration, training settings and both processors. [Baseline-50 dataset](https://huggingface.co/datasets/kantipTH/physical-ai26-cup-baseline-50/tree/ad5e5435e014ef2ab0b0fa86a6a78f108e563a2a) · [Broader-50 dataset](https://huggingface.co/datasets/kantipTH/physical-ai26-cup-broader-50/tree/5093dea5f046ea89b9b3b52310b4eb9b5277f29b) · [Broader-50 checkpoint](https://huggingface.co/kantipTH/physical-ai26-cup-broader-50-trajectory/tree/9cd7f4815248138f1cfaa9d37e3d4dbb06585ae2)
+
+From a fresh checkout with the [course environments installed](../docs/getting_started.md), download the evaluated revisions in the general environment.
+
+```bash
+hf download kantipTH/physical-ai26-cup-baseline-50 --repo-type dataset \
+    --revision ad5e5435e014ef2ab0b0fa86a6a78f108e563a2a --local-dir datasets/m1461023/cup-baseline-50
+hf download kantipTH/physical-ai26-cup-broader-50 --repo-type dataset \
+    --revision 5093dea5f046ea89b9b3b52310b4eb9b5277f29b --local-dir datasets/m1461023/cup-broader-50
+hf download kantipTH/physical-ai26-cup-broader-50-trajectory \
+    --revision 9cd7f4815248138f1cfaa9d37e3d4dbb06585ae2 --local-dir checkpoints/broader-50-trajectory
+```
+
+To evaluate the downloaded checkpoint, run the official 24 trials from the repository root in the simulator environment.
+
+```bash
+source scripts/sim_env.sh
+python scripts/rollout.py --task eval/cup_stacking_eval.py --policy_type lerobot-cuptrajectory \
+    --policy_checkpoint_path checkpoints/broader-50-trajectory --seed 42 --num_envs 3 \
+    --eval_rounds 24 --enable_cameras --headless --device cuda
+```
 
 ## Run the original published checkpoint
 
@@ -105,14 +129,18 @@ python scripts/store.py compare --store stores/cup-broader --spec my_specs/objec
     --json outputs/evidence/broader/original-public-starts.json
 ```
 
-## Train on the expanded local datasets
+## Verify and train on the expanded datasets
 
 The 50-episode sets in `datasets/m1461023/cup-baseline-50/` and `datasets/m1461023/cup-broader-50/` include keyboard demonstrations with different durations. The trajectory trainer aligns the final grasp and release to frames 235 and 515 of the original 595-frame trajectory. It interpolates the seven arm targets and holds each recorded gripper command until the next command. Earlier grasp attempts stay in the training examples.
 
-From the repository root, run these commands for either dataset. Each checkpoint has its own directory under `outputs/train/`. The public simulator uses seed 42, three environments, and 24 trials.
+From the repository root in the general environment, verify either downloaded dataset and use its verification JSON to train. Each new checkpoint has its own directory under `outputs/train/`.
 
 ```bash
 run=broader-50  # use baseline-50 for the other dataset
+mkdir -p outputs/evidence/teleop-50
+python scripts/store.py ingest --dataset "datasets/m1461023/cup-$run" --stores stores/teleop-50
+python scripts/store.py verify --store "stores/teleop-50/cup-$run" --spec my_specs/object_pose.ttl \
+    --json "outputs/evidence/teleop-50/cup-$run.json" --format text
 bash experiments/run.sh "$run" train trajectory
 bash experiments/run.sh "$run" rollout trajectory
 bash experiments/run.sh "$run" compare trajectory
