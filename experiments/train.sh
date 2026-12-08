@@ -2,8 +2,8 @@
 # Run from the repository root in the general environment.
 set -euo pipefail
 
-run=${1:?Usage: bash experiments/train.sh baseline or broader}
-case "$run" in baseline|broader) ;; *) exit 2 ;; esac
+run=${1:?Choose baseline, broader, baseline-50 or broader-50}
+case "$run" in baseline|broader|baseline-50|broader-50) ;; *) exit 2 ;; esac
 updates=${2:-2000}
 device=${CUP_TRAIN_DEVICE:-cuda}
 if [[ $device == cpu ]]; then

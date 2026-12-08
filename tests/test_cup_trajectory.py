@@ -1,9 +1,37 @@
 import math
 
+import numpy as np
+import pytest
 import torch
 from lerobot.configs.types import FeatureType, PolicyFeature
 
+from experiments import train_trajectory
 from scripts.cup_trajectory import CupTrajectoryConfig, CupTrajectoryPolicy, wrist_features
+
+
+def test_mixed_durations_align_the_last_grasp_and_release_without_blending_gripper_commands():
+    scripted = np.zeros((595, 8), dtype=np.float32)
+    scripted[:, 7] = 1
+    scripted[235:515, 7] = -1
+    keyboard = np.repeat(np.arange(10, dtype=np.float32)[:, None], 8, axis=1)
+    keyboard[:, 7] = [1, -1, 1, 1, -1, -1, -1, 1, 1, 1]
+    aligned = train_trajectory.align_actions([scripted, keyboard])
+    np.testing.assert_array_equal(aligned[0], scripted)
+    np.testing.assert_allclose(aligned[1, [0, 235, 375, 515, 594], 0], [0, 4, 5.5, 7, 9])
+    np.testing.assert_array_equal(aligned[1, [70, 180, 234, 235, 514, 515, 594], 7], [-1, 1, 1, -1, -1, 1, 1])
+    assert set(aligned[1, :, 7]) == {-1, 1}
+
+
+def test_equal_length_recordings_keep_their_original_frames():
+    actions = np.arange(64, dtype=np.float32).reshape(8, 8)
+    np.testing.assert_array_equal(train_trajectory.align_actions([actions, actions]), [actions, actions])
+
+
+def test_mixed_duration_training_reports_an_episode_without_a_release():
+    actions = np.ones((10, 8), dtype=np.float32)
+    actions[3:8, 7] = -1
+    with pytest.raises(ValueError, match="episode 1"):
+        train_trajectory.align_actions([actions, actions[:7]])
 
 
 def test_centroids_use_visible_cups_above_gripper():

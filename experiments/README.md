@@ -94,6 +94,21 @@ python scripts/store.py compare --store stores/cup-broader --spec my_specs/objec
     --json outputs/evidence/broader/original-public-starts.json
 ```
 
+## Train on the expanded local datasets
+
+The 50-episode sets in `datasets/m1461023/cup-baseline-50/` and `datasets/m1461023/cup-broader-50/` include keyboard demonstrations with different durations. The trajectory trainer aligns the final grasp and release to frames 235 and 515 of the original 595-frame trajectory. It interpolates the seven arm targets and holds each recorded gripper command until the next command. Earlier grasp attempts stay in the training examples.
+
+From the repository root, run these commands for either dataset. Each checkpoint has its own directory under `outputs/train/`. The public simulator uses seed 42, three environments, and 24 trials.
+
+```bash
+run=broader-50  # use baseline-50 for the other dataset
+rtk proxy bash experiments/run.sh "$run" train trajectory
+rtk proxy bash experiments/run.sh "$run" rollout trajectory
+rtk proxy bash experiments/run.sh "$run" compare trajectory
+```
+
+The baseline-50 checkpoint stacked 6/24 cups on seed 42. The broader-50 checkpoint stacked 24/24. The earlier checkpoints scored 5/24 and 19/24 respectively. The same broader-50 checkpoint also scored 24/24 on seed 43, with 24 distinct new starts. All 48 broader-50 trials were inside the verified pose coverage. [Training results, checkpoints and rollout logs](../outputs/evidence/teleop-50/training-results.md)
+
 ## Evidence and report
 
 | Artifact | Local location |

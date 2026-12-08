@@ -3,7 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-run=${1:?Choose baseline or broader}
+run=${1:?Choose baseline, broader, baseline-50 or broader-50}
 stage=${2:-all}
 variant=${3:-2000}
 policy_type=lerobot-act
@@ -19,7 +19,12 @@ fi
 case "$run" in
     baseline) task=HCIS-CupStacking-SingleArm-v0; seed=1701 ;;
     broader) task=HCIS-CupStacking-BroaderPoses-SingleArm-v0; seed=1702 ;;
-    *) echo "Expected baseline or broader" >&2; exit 2 ;;
+    baseline-50|broader-50)
+        case "$stage" in
+            all|train|rollout|compare) stages=(train rollout compare) ;;
+            *) echo "The assembled datasets support train, rollout, compare or all" >&2; exit 2 ;;
+        esac ;;
+    *) echo "Expected baseline, broader, baseline-50 or broader-50" >&2; exit 2 ;;
 esac
 if [[ $stage == all ]]; then
     for stage in "${stages[@]}"; do
@@ -30,6 +35,11 @@ fi
 
 dataset="m1461023/cup-$run"
 store="stores/cup-$run"
+verification="outputs/evidence/$run/verify.json"
+if [[ $run == *-50 ]]; then
+    store="stores/teleop-50/cup-$run"
+    verification="outputs/evidence/teleop-50/cup-$run.json"
+fi
 checkpoint="outputs/train/$policy/checkpoints/last/pretrained_model"
 evidence="outputs/evidence/$policy"
 mkdir -p "$evidence" outputs/logs
@@ -102,7 +112,7 @@ PY
         mv "$result" "$evidence/$stage.json"
         ;;
     train)
-        test -s "outputs/evidence/$run/verify.json"
+        test -s "$verification"
         if [[ $variant == trajectory ]]; then
             CUDA_VISIBLE_DEVICES="" python -m experiments.train_trajectory "$dataset" "$checkpoint" 2>&1 | tee "outputs/logs/train-$policy.log"
         else

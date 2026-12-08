@@ -15,6 +15,33 @@ from lerobot.policies.factory import get_policy_class, make_pre_post_processors
 from scripts.cup_trajectory import CupTrajectoryConfig, CupTrajectoryPolicy, wrist_features
 
 
+# First frame, grasp, release and last frame in the original course demonstrations.
+SCRIPTED_TIMING = (0, 235, 515, 594)
+
+
+def align_actions(episodes):
+    """Put mixed-duration recordings on the original policy's grasp and release timeline."""
+    if len({len(actions) for actions in episodes}) == 1:
+        return np.stack(episodes)
+
+    timeline = np.arange(SCRIPTED_TIMING[-1] + 1)
+    aligned = []
+    for index, actions in enumerate(episodes):
+        if actions.ndim != 2 or actions.shape[1] != 8 or len(actions) < 3 or not np.isfinite(actions).all():
+            raise ValueError(f"Invalid action sequence in episode {index}")
+        closed = actions[:, 7] < 0
+        grasps = np.flatnonzero(~closed[:-1] & closed[1:]) + 1
+        releases = np.flatnonzero(closed[:-1] & ~closed[1:]) + 1
+        if closed[0] or closed[-1] or not len(grasps):
+            raise ValueError(f"Expected an open gripper, grasp and final release in episode {index}")
+        # An earlier failed grasp remains in the approach to the final successful one.
+        source_time = np.interp(timeline, SCRIPTED_TIMING, (0, grasps[-1], releases[-1], len(actions) - 1))
+        frames = np.arange(len(actions))
+        arm = [np.interp(source_time, frames, joint) for joint in actions[:, :7].T]
+        aligned.append(np.column_stack([*arm, actions[source_time.astype(int), 7]]).astype(actions.dtype))
+    return np.stack(aligned)
+
+
 def fit(features, actions, penalty):
     center = np.nanmean(features, axis=0)
     if not np.isfinite(center).all():
@@ -42,7 +69,7 @@ def train(repo_id, output):
         features.append(wrist_features(obs["observation.images.wrist"], obs["observation.state"][6]))
         targets.append(np.stack(group["action"]))
         homes.append(obs["observation.state"][:7].numpy())
-    x, y = np.asarray(features), np.stack(targets)
+    x, y = np.asarray(features), align_actions(targets)
     assert len(x) == data.num_episodes and y.shape[-1] == 8 and np.isfinite(y).all()
 
     penalty = 0.15
@@ -80,6 +107,12 @@ def train(repo_id, output):
         "leave_one_episode_out_arm_mae_rad": float(np.mean(heldout_errors)),
         "leave_one_episode_out_mean_trajectory_arm_mae_rad": float(np.mean(mean_errors)),
     }
+    if len({len(actions) for actions in targets}) > 1:
+        metrics["source_frames_per_episode"] = [len(actions) for actions in targets]
+        metrics["action_alignment"] = {
+            "method": "linear arm interpolation and held gripper commands at final grasp and release",
+            "target_frames": dict(zip(("start", "final_grasp", "release", "end"), SCRIPTED_TIMING, strict=True)),
+        }
     output.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=output.parent) as temp:
         saved = Path(temp) / "pretrained_model"
