@@ -1,18 +1,34 @@
 {
-  "source": "https://github.com/kantippayamontri/physical-ai26-course-project",
+  "source": "https://github.com/kantippayamontri/physical_ai_course_project",
+  "source_revision": "b3bff09e1f1ab9167ca8c8096c79cfdf0b5ffabb",
   "artifacts": [
     {
-      "label": "Original dataset",
+      "label": "Baseline-50 dataset",
+      "url": "https://huggingface.co/datasets/kantipTH/physical-ai26-cup-baseline-50",
+      "revision": "ad5e5435e014ef2ab0b0fa86a6a78f108e563a2a"
+    },
+    {
+      "label": "Broader-50 dataset",
+      "url": "https://huggingface.co/datasets/kantipTH/physical-ai26-cup-broader-50",
+      "revision": "5093dea5f046ea89b9b3b52310b4eb9b5277f29b"
+    },
+    {
+      "label": "Broader-50 model and processors",
+      "url": "https://huggingface.co/kantipTH/physical-ai26-cup-broader-50-trajectory",
+      "revision": "9cd7f4815248138f1cfaa9d37e3d4dbb06585ae2"
+    },
+    {
+      "label": "Earlier baseline dataset (37)",
       "url": "https://huggingface.co/datasets/kantipTH/physical-ai26-cup-baseline",
       "revision": "7940a0aa6c9de8754ef2dffad39a2977aad7605b"
     },
     {
-      "label": "Broader dataset",
+      "label": "Earlier broader dataset (26)",
       "url": "https://huggingface.co/datasets/kantipTH/physical-ai26-cup-broader",
       "revision": "dbb2beac40a1494ff39e1bb0c9064402f1c604dd"
     },
     {
-      "label": "Best model and processors",
+      "label": "Earlier broader model (26 demos)",
       "url": "https://huggingface.co/kantipTH/physical-ai26-cup-broader-trajectory",
       "revision": "7117f7e9b31528a90ccab0e76a30f76d140d3972"
     }

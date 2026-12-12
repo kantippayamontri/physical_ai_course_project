@@ -100,3 +100,8 @@ def test_task_help_describes_three_forms(tree: ast.Module) -> None:
 def test_no_env_cfg_file_flag(source: str) -> None:
     """AC: no --env_cfg_file flag introduced."""
     assert "--env_cfg_file" not in source
+
+
+def test_reset_flushes_camera_pipeline_before_env_creation(source: str) -> None:
+    flush = source.index("env_cfg.num_rerenders_on_reset = max(4, env_cfg.num_rerenders_on_reset)")
+    assert source.index("env_cfg = parse_env_cfg(") < flush < source.index("gym.make(task_id")

@@ -1,5 +1,13 @@
 # Robot Learning from Evaluation Feedback
 
+## Reproduce the Cup Stacking study
+
+[Start with the CPU guide](experiments/matched/README.md) · [Find all public files and checksums](experiments/matched/resources.json) · [Read the experiment summary](FINAL_EXPERIMENT_SUMMARY.md)
+
+The supplementary experiment compares random and coverage-targeted additions to the same 26 demonstrations. Across three collection seeds, the random policies reached the geometric goal on 96.0% of starts on average and the targeted policies on 95.7%. The study found no consistent first-hit advantage for targeting. The 100 frozen starts are shared across policies. The archived course evaluations below used a separate protocol.
+
+## Original course evaluation
+
 Kan Tippayamontri’s individual Cup Stacking project tests how the cups’ starting positions affect a learned policy. With 50 demonstrations per dataset, Baseline-50 stacked 6/24 cups on seed 42. Broader-50 stacked 24/24 on seeds 42 and 43 and 22/24 in a fresh-checkout repeat on seed 42. [Experiment results and per-trial logs](experiments/README.md#final-cup-stacking-results) · [Hugging Face datasets and checkpoint](experiments/README.md#download-the-final-datasets-and-checkpoint)
 
 This repository provides a simulation-based learning framework for robot manipulation, covering three pick-and-place tasks. It includes tools for recording demonstrations in Isaac Lab using a provided state machine or keyboard teleoperation, verifying collected datasets, training imitation-learning policies with LeRobot, and evaluating trained policies using a provided rollout script.

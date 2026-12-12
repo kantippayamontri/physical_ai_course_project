@@ -1,0 +1,7 @@
+# CPython 3.11, trace analysis, plots and Typst report. No Isaac Sim or CUDA needed.
+numpy==2.4.4
+pandas==3.0.2
+scipy==1.17.1
+matplotlib==3.11.2
+pillow==12.2.0
+typst==0.15.2

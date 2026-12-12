@@ -1,0 +1,1376 @@
+{
+  "source": "https://github.com/kantippayamontri/physical_ai_course_project",
+  "source_revision": "b3bff09e1f1ab9167ca8c8096c79cfdf0b5ffabb",
+  "artifacts": [
+    {
+      "label": "Baseline-50 dataset",
+      "url": "https://huggingface.co/datasets/kantipTH/physical-ai26-cup-baseline-50",
+      "revision": "ad5e5435e014ef2ab0b0fa86a6a78f108e563a2a",
+      "group": "datasets",
+      "files": {
+        "data/chunk-000/file-000.parquet": {
+          "sha256": "a39ebc2bf43529f6a6af65800a855ac29e7d590e2475248809e77a80bd3a5533",
+          "paths": [
+            "datasets/m1461023/cup-baseline-50/data/chunk-000/file-000.parquet"
+          ]
+        },
+        "meta/episodes/chunk-000/file-000.parquet": {
+          "sha256": "5e31bb30372dfd6546972f54c4fceac25e1012a8b13738ec245014441b62e6b8",
+          "paths": [
+            "datasets/m1461023/cup-baseline-50/meta/episodes/chunk-000/file-000.parquet"
+          ]
+        },
+        "meta/info.json": {
+          "sha256": "26a076565f2b4574c3483c646bb419c535d0a84aefca60bc266430a68adababb",
+          "paths": [
+            "datasets/m1461023/cup-baseline-50/meta/info.json"
+          ]
+        },
+        "meta/stats.json": {
+          "sha256": "e6046d7fb5a78f25e35f3879b04e423249fab60c0a604d0a47399bf7ed008669",
+          "paths": [
+            "datasets/m1461023/cup-baseline-50/meta/stats.json"
+          ]
+        },
+        "meta/tasks.parquet": {
+          "sha256": "3e34d9c046a2af322ccb2cbd0b12668970bcedbd60caf6cabe03f2c3de66a43c",
+          "paths": [
+            "datasets/m1461023/cup-baseline-50/meta/tasks.parquet"
+          ]
+        },
+        "videos/observation.images.front/chunk-000/file-000.mp4": {
+          "sha256": "1d96d6d3b8bf74cb94ce615a10d99070766eee2a20660bba03bc73910814c143",
+          "paths": [
+            "datasets/m1461023/cup-baseline-50/videos/observation.images.front/chunk-000/file-000.mp4"
+          ]
+        },
+        "videos/observation.images.front/chunk-000/file-001.mp4": {
+          "sha256": "bec2976e84ee4636c8830c013145a384035b7540c8da14b46da2429f839ee476",
+          "paths": [
+            "datasets/m1461023/cup-baseline-50/videos/observation.images.front/chunk-000/file-001.mp4"
+          ]
+        },
+        "videos/observation.images.wrist/chunk-000/file-000.mp4": {
+          "sha256": "436fbc27437a8fe04c3096d0d31e9012e70bfcd116d9b843d5cff9fbbc32695e",
+          "paths": [
+            "datasets/m1461023/cup-baseline-50/videos/observation.images.wrist/chunk-000/file-000.mp4"
+          ]
+        }
+      }
+    },
+    {
+      "label": "Broader-50 dataset",
+      "url": "https://huggingface.co/datasets/kantipTH/physical-ai26-cup-broader-50",
+      "revision": "5093dea5f046ea89b9b3b52310b4eb9b5277f29b",
+      "group": "datasets",
+      "files": {
+        "data/chunk-000/file-000.parquet": {
+          "sha256": "b7ccb04598ae344cbbbf275656336340ee92fce8db0f802ead5e841839b6dfab",
+          "paths": [
+            "datasets/m1461023/cup-broader-50/data/chunk-000/file-000.parquet"
+          ]
+        },
+        "meta/episodes/chunk-000/file-000.parquet": {
+          "sha256": "a3ffd665ba81349831fd65f2cab3f98d5a5f29766718a5911d502efda030282c",
+          "paths": [
+            "datasets/m1461023/cup-broader-50/meta/episodes/chunk-000/file-000.parquet"
+          ]
+        },
+        "meta/info.json": {
+          "sha256": "e5c1ee947a07c4e8ef8a12fdbf23dc308571784f8b2145122766e7195781ab17",
+          "paths": [
+            "datasets/m1461023/cup-broader-50/meta/info.json"
+          ]
+        },
+        "meta/stats.json": {
+          "sha256": "d86e325248352fc164a760cfb6a8938e1d457f646bd411e0d6cb8d857420aea1",
+          "paths": [
+            "datasets/m1461023/cup-broader-50/meta/stats.json"
+          ]
+        },
+        "meta/tasks.parquet": {
+          "sha256": "3e34d9c046a2af322ccb2cbd0b12668970bcedbd60caf6cabe03f2c3de66a43c",
+          "paths": [
+            "datasets/m1461023/cup-broader-50/meta/tasks.parquet"
+          ]
+        },
+        "videos/observation.images.front/chunk-000/file-000.mp4": {
+          "sha256": "bf15551454d6c5a01c45a146e796c283b0701088f72046dd6f405bb545b0105a",
+          "paths": [
+            "datasets/m1461023/cup-broader-50/videos/observation.images.front/chunk-000/file-000.mp4"
+          ]
+        },
+        "videos/observation.images.front/chunk-000/file-001.mp4": {
+          "sha256": "f5df4c7d5ea3d5fe5e95c34a381f620359d1c746d4f48c82d9c8b263b6dc9010",
+          "paths": [
+            "datasets/m1461023/cup-broader-50/videos/observation.images.front/chunk-000/file-001.mp4"
+          ]
+        },
+        "videos/observation.images.wrist/chunk-000/file-000.mp4": {
+          "sha256": "6c72786be764ee348508c8eae43d78d180d9453e9505e280eee0747d297ac4a7",
+          "paths": [
+            "datasets/m1461023/cup-broader-50/videos/observation.images.wrist/chunk-000/file-000.mp4"
+          ]
+        }
+      }
+    },
+    {
+      "label": "Broader-50 model and processors",
+      "url": "https://huggingface.co/kantipTH/physical-ai26-cup-broader-50-trajectory",
+      "revision": "9cd7f4815248138f1cfaa9d37e3d4dbb06585ae2",
+      "group": "models",
+      "files": {
+        "config.json": {
+          "sha256": "73988d2629c2d788440a38af0f8307923f4d12d8dd14366f30a02cec1ccbeaf2",
+          "paths": [
+            "outputs/train/broader-50-trajectory/checkpoints/last/pretrained_model/config.json"
+          ]
+        },
+        "model.safetensors": {
+          "sha256": "c4e75217fe486bf3efe3b3c2d9183406c42c4ebf2c3110642afc223acf2392cf",
+          "paths": [
+            "outputs/train/broader-50-trajectory/checkpoints/last/pretrained_model/model.safetensors"
+          ]
+        },
+        "policy_postprocessor.json": {
+          "sha256": "4780d9d8245812fbb4686a4f1b10a2c2c300b7657941365cdf540916db9392bf",
+          "paths": [
+            "outputs/train/broader-50-trajectory/checkpoints/last/pretrained_model/policy_postprocessor.json"
+          ]
+        },
+        "policy_preprocessor.json": {
+          "sha256": "b5145f40a535b74d1ec2ec833c95457dafa6a480925e87c0b6decfaa05027289",
+          "paths": [
+            "outputs/train/broader-50-trajectory/checkpoints/last/pretrained_model/policy_preprocessor.json"
+          ]
+        },
+        "train_config.json": {
+          "sha256": "7479680f6dc7c819d6aee5ecc98c83421541131f482a280db58b0451967cd43d",
+          "paths": [
+            "outputs/train/broader-50-trajectory/checkpoints/last/pretrained_model/train_config.json"
+          ]
+        }
+      }
+    },
+    {
+      "label": "Earlier baseline dataset (37)",
+      "url": "https://huggingface.co/datasets/kantipTH/physical-ai26-cup-baseline",
+      "revision": "7940a0aa6c9de8754ef2dffad39a2977aad7605b",
+      "group": "datasets",
+      "files": {
+        "data/chunk-000/file-000.parquet": {
+          "sha256": "151e0a222b50f64da745d3adf18f060dde367b1de4d7f3602b4630c25b465ca6",
+          "paths": [
+            "datasets/m1461023/cup-baseline/data/chunk-000/file-000.parquet"
+          ]
+        },
+        "meta/episodes/chunk-000/file-000.parquet": {
+          "sha256": "483e1de34e45498d7d8552c06402612bd21cfc4a98675ce6a0b8dea8db3e75c9",
+          "paths": [
+            "datasets/m1461023/cup-baseline/meta/episodes/chunk-000/file-000.parquet"
+          ]
+        },
+        "meta/info.json": {
+          "sha256": "f13f19c1de19a2b7343819cc57d38a957155a4455d681e169aa3b13a6c1c89b9",
+          "paths": [
+            "datasets/m1461023/cup-baseline/meta/info.json"
+          ]
+        },
+        "meta/stats.json": {
+          "sha256": "5fd0757d63e4285c5d2be88f419c34554b5b19a75a0a32ebfbdf6d5f750c2d03",
+          "paths": [
+            "datasets/m1461023/cup-baseline/meta/stats.json"
+          ]
+        },
+        "meta/tasks.parquet": {
+          "sha256": "4f17a34d689797255e62e0de5864736003f08caa9ebcb6d7bda295a18a876d09",
+          "paths": [
+            "datasets/m1461023/cup-baseline/meta/tasks.parquet"
+          ]
+        },
+        "videos/observation.images.front/chunk-000/file-000.mp4": {
+          "sha256": "38c568b18883444d1bab71179a258f943babb06e3f07c8c8ab328d25272c6836",
+          "paths": [
+            "datasets/m1461023/cup-baseline/videos/observation.images.front/chunk-000/file-000.mp4"
+          ]
+        },
+        "videos/observation.images.wrist/chunk-000/file-000.mp4": {
+          "sha256": "76c307410e47a31cc1497427cdc2c1f27bf4247dcbda79e57e32233fac5add5d",
+          "paths": [
+            "datasets/m1461023/cup-baseline/videos/observation.images.wrist/chunk-000/file-000.mp4"
+          ]
+        }
+      }
+    },
+    {
+      "label": "Earlier broader dataset (26)",
+      "url": "https://huggingface.co/datasets/kantipTH/physical-ai26-cup-broader",
+      "revision": "dbb2beac40a1494ff39e1bb0c9064402f1c604dd",
+      "group": "datasets",
+      "files": {
+        "data/chunk-000/file-000.parquet": {
+          "sha256": "eb6b7a82856c99cc17afdb9173e7ea4bfea297816773c64a1f3209facc02a6df",
+          "paths": [
+            "datasets/m1461023/cup-broader/data/chunk-000/file-000.parquet"
+          ]
+        },
+        "meta/episodes/chunk-000/file-000.parquet": {
+          "sha256": "f70ec976de00c8ce6be2cafc876dcba07dcad9396db2a90ee06099a1f937535a",
+          "paths": [
+            "datasets/m1461023/cup-broader/meta/episodes/chunk-000/file-000.parquet"
+          ]
+        },
+        "meta/info.json": {
+          "sha256": "8e9f2fd1e8cf9ffec0931296c0c0ede6ef67e3c032c5c97c00dd1d2bccc5a39e",
+          "paths": [
+            "datasets/m1461023/cup-broader/meta/info.json"
+          ]
+        },
+        "meta/stats.json": {
+          "sha256": "81fd3d19d1c3fbb025dd2e0a1d8d5f95f3fd14cf21201ccf9998125af6edf60d",
+          "paths": [
+            "datasets/m1461023/cup-broader/meta/stats.json"
+          ]
+        },
+        "meta/tasks.parquet": {
+          "sha256": "3e34d9c046a2af322ccb2cbd0b12668970bcedbd60caf6cabe03f2c3de66a43c",
+          "paths": [
+            "datasets/m1461023/cup-broader/meta/tasks.parquet"
+          ]
+        },
+        "videos/observation.images.front/chunk-000/file-000.mp4": {
+          "sha256": "8834a5f8a9f0b8440d17c13b078fcd09b9b2ae1596e5a86e3f8a9a661faba574",
+          "paths": [
+            "datasets/m1461023/cup-broader/videos/observation.images.front/chunk-000/file-000.mp4"
+          ]
+        },
+        "videos/observation.images.wrist/chunk-000/file-000.mp4": {
+          "sha256": "398c12c530f75b5aa03048fcd6c468118c27599be338afe9bbf45d8e25df87b8",
+          "paths": [
+            "datasets/m1461023/cup-broader/videos/observation.images.wrist/chunk-000/file-000.mp4"
+          ]
+        }
+      }
+    },
+    {
+      "label": "Earlier broader model (26 demos)",
+      "url": "https://huggingface.co/kantipTH/physical-ai26-cup-broader-trajectory",
+      "revision": "7117f7e9b31528a90ccab0e76a30f76d140d3972",
+      "group": "models",
+      "files": {
+        "config.json": {
+          "sha256": "73988d2629c2d788440a38af0f8307923f4d12d8dd14366f30a02cec1ccbeaf2",
+          "paths": [
+            "outputs/train/broader-trajectory/checkpoints/last/pretrained_model/config.json"
+          ]
+        },
+        "model.safetensors": {
+          "sha256": "5baa865ede9a547716a7cf7f6e170421ce91a2e44b76c985a752133a76a47e41",
+          "paths": [
+            "outputs/train/broader-trajectory/checkpoints/last/pretrained_model/model.safetensors"
+          ]
+        },
+        "policy_postprocessor.json": {
+          "sha256": "4780d9d8245812fbb4686a4f1b10a2c2c300b7657941365cdf540916db9392bf",
+          "paths": [
+            "outputs/train/broader-trajectory/checkpoints/last/pretrained_model/policy_postprocessor.json"
+          ]
+        },
+        "policy_preprocessor.json": {
+          "sha256": "b5145f40a535b74d1ec2ec833c95457dafa6a480925e87c0b6decfaa05027289",
+          "paths": [
+            "outputs/train/broader-trajectory/checkpoints/last/pretrained_model/policy_preprocessor.json"
+          ]
+        },
+        "train_config.json": {
+          "sha256": "f69c14bc325ebaa1c598039dbef10b34e60766dcbd3fca7913b1ba8cda403405",
+          "paths": [
+            "outputs/train/broader-trajectory/checkpoints/last/pretrained_model/train_config.json"
+          ]
+        }
+      }
+    },
+    {
+      "label": "Random 1",
+      "url": "https://huggingface.co/datasets/kantipTH/physical-ai26-cup-random-50-1",
+      "revision": "c3302bd4ba4b5f8a37ca6c1048fc6ffac2f4f132",
+      "group": "datasets",
+      "files": {
+        "data/chunk-000/file-000.parquet": {
+          "sha256": "1a94cff183a5fefb2078bbd0f5480bcad293b25df3005c6834c31584d2012123",
+          "paths": [
+            "datasets/matched-v1/random1r-50/data/chunk-000/file-000.parquet"
+          ]
+        },
+        "meta/episodes/chunk-000/file-000.parquet": {
+          "sha256": "7186df955fa007282bc0e431951dfe8b1ee45aa63237732720d1d151f35a0ef2",
+          "paths": [
+            "datasets/matched-v1/random1r-50/meta/episodes/chunk-000/file-000.parquet"
+          ]
+        },
+        "meta/info.json": {
+          "sha256": "d5bef7db37eb1945000011f84f5b81d19eb4e09a84d2e1bfe52f6f97f62f7438",
+          "paths": [
+            "datasets/matched-v1/random1r-50/meta/info.json"
+          ]
+        },
+        "meta/stats.json": {
+          "sha256": "6fba87b27f1e72b20fd3b105285f6f3ee2675fdeca4635946757976a004798bd",
+          "paths": [
+            "datasets/matched-v1/random1r-50/meta/stats.json"
+          ]
+        },
+        "meta/tasks.parquet": {
+          "sha256": "3e34d9c046a2af322ccb2cbd0b12668970bcedbd60caf6cabe03f2c3de66a43c",
+          "paths": [
+            "datasets/matched-v1/random1r-50/meta/tasks.parquet"
+          ]
+        },
+        "videos/observation.images.front/chunk-000/file-000.mp4": {
+          "sha256": "21aaeb2da7e2f2989ee63c05f0421d4678a9d299295bf0cb4895024ef7429823",
+          "paths": [
+            "datasets/matched-v1/random1r-50/videos/observation.images.front/chunk-000/file-000.mp4"
+          ]
+        },
+        "videos/observation.images.wrist/chunk-000/file-000.mp4": {
+          "sha256": "8452c4c8b466cbcfab9413e1083766d6f800a03017e0cc46a55645bb25298d4d",
+          "paths": [
+            "datasets/matched-v1/random1r-50/videos/observation.images.wrist/chunk-000/file-000.mp4"
+          ]
+        }
+      }
+    },
+    {
+      "label": "Targeted 1",
+      "url": "https://huggingface.co/datasets/kantipTH/physical-ai26-cup-targeted-50-1",
+      "revision": "29ef641dd151c4df6a810337af80c727c2e6201b",
+      "group": "datasets",
+      "files": {
+        "data/chunk-000/file-000.parquet": {
+          "sha256": "58484b489fead431aafdd154b562ca0d1315a8be934af6ae6f0021e4e2c8ef13",
+          "paths": [
+            "datasets/matched-v1/targeted1-50/data/chunk-000/file-000.parquet"
+          ]
+        },
+        "meta/episodes/chunk-000/file-000.parquet": {
+          "sha256": "2f561f49443ac3e915bdaac1cc0ab6dc6a95d99e9c2dd556cd7c5d001d0972dd",
+          "paths": [
+            "datasets/matched-v1/targeted1-50/meta/episodes/chunk-000/file-000.parquet"
+          ]
+        },
+        "meta/info.json": {
+          "sha256": "d5bef7db37eb1945000011f84f5b81d19eb4e09a84d2e1bfe52f6f97f62f7438",
+          "paths": [
+            "datasets/matched-v1/targeted1-50/meta/info.json"
+          ]
+        },
+        "meta/stats.json": {
+          "sha256": "aeba15bd76574c73508718ef654e11de3c9679519f835f16cd199b97e55b971b",
+          "paths": [
+            "datasets/matched-v1/targeted1-50/meta/stats.json"
+          ]
+        },
+        "meta/tasks.parquet": {
+          "sha256": "3e34d9c046a2af322ccb2cbd0b12668970bcedbd60caf6cabe03f2c3de66a43c",
+          "paths": [
+            "datasets/matched-v1/targeted1-50/meta/tasks.parquet"
+          ]
+        },
+        "videos/observation.images.front/chunk-000/file-000.mp4": {
+          "sha256": "a0646b72e53acd62f7f5c8d4b5f6f4950cf47f6f5774ca407895258cb429a8b8",
+          "paths": [
+            "datasets/matched-v1/targeted1-50/videos/observation.images.front/chunk-000/file-000.mp4"
+          ]
+        },
+        "videos/observation.images.wrist/chunk-000/file-000.mp4": {
+          "sha256": "7fd516005846e0a25cd85ef7e6d3ffc3544c32c492dfb9860a67fcfc69eae1d5",
+          "paths": [
+            "datasets/matched-v1/targeted1-50/videos/observation.images.wrist/chunk-000/file-000.mp4"
+          ]
+        }
+      }
+    },
+    {
+      "label": "Random 2",
+      "url": "https://huggingface.co/datasets/kantipTH/physical-ai26-cup-random-50-2",
+      "revision": "46ff261d6d9aeaf2bc0e2bc81f51a83bfd882c46",
+      "group": "datasets",
+      "files": {
+        "data/chunk-000/file-000.parquet": {
+          "sha256": "a0b0d2823e5e7c1bb205381043dffdd9816a781a287ed70c8e64caa9222dc96c",
+          "paths": [
+            "datasets/matched-v1/random2r-50/data/chunk-000/file-000.parquet"
+          ]
+        },
+        "meta/episodes/chunk-000/file-000.parquet": {
+          "sha256": "69d00788e17a4b4313cedf4489e2ce9848e1f4e8a0f687160480f958c502f45d",
+          "paths": [
+            "datasets/matched-v1/random2r-50/meta/episodes/chunk-000/file-000.parquet"
+          ]
+        },
+        "meta/info.json": {
+          "sha256": "7950e3143171702a1f752de82a96e94ea182bf97a7f5e378dca2cbf632cdf1b6",
+          "paths": [
+            "datasets/matched-v1/random2r-50/meta/info.json"
+          ]
+        },
+        "meta/stats.json": {
+          "sha256": "9fea4af30c330eb8a225d459eb5bd06ac8c5366d68c3cad69e7e53c46a699b34",
+          "paths": [
+            "datasets/matched-v1/random2r-50/meta/stats.json"
+          ]
+        },
+        "meta/tasks.parquet": {
+          "sha256": "1ebac60c51150d2312365779390d099f01077ca9c5805d551b08d0dccddff933",
+          "paths": [
+            "datasets/matched-v1/random2r-50/meta/tasks.parquet"
+          ]
+        },
+        "videos/observation.images.front/chunk-000/file-000.mp4": {
+          "sha256": "d5ecb14b509d99b6dde94e68ba22124b70e07a384693947f74a8c2e513513950",
+          "paths": [
+            "datasets/matched-v1/random2r-50/videos/observation.images.front/chunk-000/file-000.mp4"
+          ]
+        },
+        "videos/observation.images.wrist/chunk-000/file-000.mp4": {
+          "sha256": "032ae9eef3293a94ab33f6837a07f5f4110a5472889208567c533267ba52002f",
+          "paths": [
+            "datasets/matched-v1/random2r-50/videos/observation.images.wrist/chunk-000/file-000.mp4"
+          ]
+        }
+      }
+    },
+    {
+      "label": "Targeted 2",
+      "url": "https://huggingface.co/datasets/kantipTH/physical-ai26-cup-targeted-50-2",
+      "revision": "18721cedb665f32038495a627bec6b695975327f",
+      "group": "datasets",
+      "files": {
+        "data/chunk-000/file-000.parquet": {
+          "sha256": "cb0460145089afb1cbafecc97cda53b749f8e315b680e6f8f9bdadcfee360689",
+          "paths": [
+            "datasets/matched-v1/targeted2-50/data/chunk-000/file-000.parquet"
+          ]
+        },
+        "meta/episodes/chunk-000/file-000.parquet": {
+          "sha256": "0373cbeed088621e60072ead6db90e3e8f443d33627328dbbeba4ae6207423da",
+          "paths": [
+            "datasets/matched-v1/targeted2-50/meta/episodes/chunk-000/file-000.parquet"
+          ]
+        },
+        "meta/info.json": {
+          "sha256": "d5bef7db37eb1945000011f84f5b81d19eb4e09a84d2e1bfe52f6f97f62f7438",
+          "paths": [
+            "datasets/matched-v1/targeted2-50/meta/info.json"
+          ]
+        },
+        "meta/stats.json": {
+          "sha256": "f2e1d8cfc158f44a637bcf6894fbe0573584a05e4e70b4654e17b36451a15b0a",
+          "paths": [
+            "datasets/matched-v1/targeted2-50/meta/stats.json"
+          ]
+        },
+        "meta/tasks.parquet": {
+          "sha256": "3e34d9c046a2af322ccb2cbd0b12668970bcedbd60caf6cabe03f2c3de66a43c",
+          "paths": [
+            "datasets/matched-v1/targeted2-50/meta/tasks.parquet"
+          ]
+        },
+        "videos/observation.images.front/chunk-000/file-000.mp4": {
+          "sha256": "d441e1c32625b311de380aecb6ff69109ebd49babe8a7abc2c9d9944c4b5dada",
+          "paths": [
+            "datasets/matched-v1/targeted2-50/videos/observation.images.front/chunk-000/file-000.mp4"
+          ]
+        },
+        "videos/observation.images.wrist/chunk-000/file-000.mp4": {
+          "sha256": "67e2c9a53bdaff8e96cc7b043eb793ac7aa57c9456127748b18112e157ab9dd7",
+          "paths": [
+            "datasets/matched-v1/targeted2-50/videos/observation.images.wrist/chunk-000/file-000.mp4"
+          ]
+        }
+      }
+    },
+    {
+      "label": "Random 3",
+      "url": "https://huggingface.co/datasets/kantipTH/physical-ai26-cup-random-50-3",
+      "revision": "e6a29b8961851284456e4f84fe6fbf0eee447a97",
+      "group": "datasets",
+      "files": {
+        "data/chunk-000/file-000.parquet": {
+          "sha256": "8542cdb515085914a6fc76ec8fcb6827e90a96c27b3ce358215e7e0cf6a7385d",
+          "paths": [
+            "datasets/matched-v1/random3r-50/data/chunk-000/file-000.parquet"
+          ]
+        },
+        "meta/episodes/chunk-000/file-000.parquet": {
+          "sha256": "964471130f7bfc63ba201ba8e70ac02cd4129b942d2dba20b32ba9eccd39d70c",
+          "paths": [
+            "datasets/matched-v1/random3r-50/meta/episodes/chunk-000/file-000.parquet"
+          ]
+        },
+        "meta/info.json": {
+          "sha256": "d5bef7db37eb1945000011f84f5b81d19eb4e09a84d2e1bfe52f6f97f62f7438",
+          "paths": [
+            "datasets/matched-v1/random3r-50/meta/info.json"
+          ]
+        },
+        "meta/stats.json": {
+          "sha256": "94653370c9d9c66e237ac99ce6bb028a03c815c943ae6792001e0399fb104be8",
+          "paths": [
+            "datasets/matched-v1/random3r-50/meta/stats.json"
+          ]
+        },
+        "meta/tasks.parquet": {
+          "sha256": "3e34d9c046a2af322ccb2cbd0b12668970bcedbd60caf6cabe03f2c3de66a43c",
+          "paths": [
+            "datasets/matched-v1/random3r-50/meta/tasks.parquet"
+          ]
+        },
+        "videos/observation.images.front/chunk-000/file-000.mp4": {
+          "sha256": "c3f37beda1b6ece7d52ddcb797e19b60e2175ad7ff94c29732064fd879463c83",
+          "paths": [
+            "datasets/matched-v1/random3r-50/videos/observation.images.front/chunk-000/file-000.mp4"
+          ]
+        },
+        "videos/observation.images.wrist/chunk-000/file-000.mp4": {
+          "sha256": "f24e41d63ee7357aab7ccb9ee3a77501fe9fa191adf2472096c1e7d7073c4251",
+          "paths": [
+            "datasets/matched-v1/random3r-50/videos/observation.images.wrist/chunk-000/file-000.mp4"
+          ]
+        }
+      }
+    },
+    {
+      "label": "Targeted 3",
+      "url": "https://huggingface.co/datasets/kantipTH/physical-ai26-cup-targeted-50-3",
+      "revision": "8b542ca295656fbfd6110232f9a20fa0ded8a08f",
+      "group": "datasets",
+      "files": {
+        "data/chunk-000/file-000.parquet": {
+          "sha256": "33085182ba475efa6992f2eace7da6bb5e7aed6a3fe2c03490f0faf2c895cf36",
+          "paths": [
+            "datasets/matched-v1/targeted3-50/data/chunk-000/file-000.parquet"
+          ]
+        },
+        "meta/episodes/chunk-000/file-000.parquet": {
+          "sha256": "8639df2d5ff5fda20476473a43587f8c9253cd11f7f66d9cf40e89df6318db80",
+          "paths": [
+            "datasets/matched-v1/targeted3-50/meta/episodes/chunk-000/file-000.parquet"
+          ]
+        },
+        "meta/info.json": {
+          "sha256": "d5bef7db37eb1945000011f84f5b81d19eb4e09a84d2e1bfe52f6f97f62f7438",
+          "paths": [
+            "datasets/matched-v1/targeted3-50/meta/info.json"
+          ]
+        },
+        "meta/stats.json": {
+          "sha256": "5e691a9e4b48aa2e920dc221619043f351d68a1a3a4eab9a32aa2915a7eb2532",
+          "paths": [
+            "datasets/matched-v1/targeted3-50/meta/stats.json"
+          ]
+        },
+        "meta/tasks.parquet": {
+          "sha256": "3e34d9c046a2af322ccb2cbd0b12668970bcedbd60caf6cabe03f2c3de66a43c",
+          "paths": [
+            "datasets/matched-v1/targeted3-50/meta/tasks.parquet"
+          ]
+        },
+        "videos/observation.images.front/chunk-000/file-000.mp4": {
+          "sha256": "f534bd5f22b9a72b46eb109ab65b8cba2df267dc3f7ecb6b916b03f0ae1344c6",
+          "paths": [
+            "datasets/matched-v1/targeted3-50/videos/observation.images.front/chunk-000/file-000.mp4"
+          ]
+        },
+        "videos/observation.images.wrist/chunk-000/file-000.mp4": {
+          "sha256": "bb93824ae8a1371e3653920bb05f33c2791aedd0987dcf3a9f6e137d380a63cb",
+          "paths": [
+            "datasets/matched-v1/targeted3-50/videos/observation.images.wrist/chunk-000/file-000.mp4"
+          ]
+        }
+      }
+    },
+    {
+      "label": "All 21 policies and processors",
+      "url": "https://huggingface.co/kantipTH/physical-ai26-cup-matched-checkpoints",
+      "revision": "21e8ffcc452e287f725c78b1cc938ec4cfbbcb09",
+      "group": "models",
+      "files": {
+        "act/act-baseline-50-10000/config.json": {
+          "sha256": "bec836192853dead8de952bfd1176b5ae73830458a8f3b0665e272ac0b1f4d2e",
+          "paths": [
+            "outputs/matched-v1/train/baseline-50-10k/checkpoints/010000/pretrained_model/config.json"
+          ]
+        },
+        "act/act-baseline-50-10000/model.safetensors": {
+          "sha256": "ce4d74d515369fe75475afb542ca545fc67aa28e0ee0a8546dc044e0731bc40c",
+          "paths": [
+            "outputs/matched-v1/train/baseline-50-10k/checkpoints/010000/pretrained_model/model.safetensors"
+          ]
+        },
+        "act/act-baseline-50-10000/policy_postprocessor.json": {
+          "sha256": "3b6882c2b0600c899184812306ebdd54a6939c943f818cff1b56c37c8c80318c",
+          "paths": [
+            "outputs/matched-v1/train/baseline-50-10k/checkpoints/010000/pretrained_model/policy_postprocessor.json"
+          ]
+        },
+        "act/act-baseline-50-10000/policy_postprocessor_step_0_unnormalizer_processor.safetensors": {
+          "sha256": "4d5b42bf79f1601215124e80976f6474cfdbc2c23df2ad82daac5c55c6eafaec",
+          "paths": [
+            "outputs/matched-v1/train/baseline-50-10k/checkpoints/010000/pretrained_model/policy_postprocessor_step_0_unnormalizer_processor.safetensors"
+          ]
+        },
+        "act/act-baseline-50-10000/policy_preprocessor.json": {
+          "sha256": "becd812f1a941aec5b52c8a08548097c4fc016703075fad365da13561bc2c457",
+          "paths": [
+            "outputs/matched-v1/train/baseline-50-10k/checkpoints/010000/pretrained_model/policy_preprocessor.json"
+          ]
+        },
+        "act/act-baseline-50-10000/policy_preprocessor_step_3_normalizer_processor.safetensors": {
+          "sha256": "4d5b42bf79f1601215124e80976f6474cfdbc2c23df2ad82daac5c55c6eafaec",
+          "paths": [
+            "outputs/matched-v1/train/baseline-50-10k/checkpoints/010000/pretrained_model/policy_preprocessor_step_3_normalizer_processor.safetensors"
+          ]
+        },
+        "act/act-baseline-50-10000/train_config.json": {
+          "sha256": "5224bc0806280c41639659d86455a806c427cf4c3652ae9198e36b140203f3b7",
+          "paths": [
+            "outputs/matched-v1/train/baseline-50-10k/checkpoints/010000/pretrained_model/train_config.json"
+          ]
+        },
+        "act/act-baseline-50-2000/config.json": {
+          "sha256": "954279c51626cf361c85760d36de0f38183cc8c12fc5c3489972fa03822583cf",
+          "paths": [
+            "outputs/matched-v1/train/baseline-50/checkpoints/002000/pretrained_model/config.json"
+          ]
+        },
+        "act/act-baseline-50-2000/model.safetensors": {
+          "sha256": "ab8a49fbf55149f5efc7880b0b53f5ae26b849f36df99bc317d92a79715ab690",
+          "paths": [
+            "outputs/matched-v1/train/baseline-50/checkpoints/002000/pretrained_model/model.safetensors"
+          ]
+        },
+        "act/act-baseline-50-2000/policy_postprocessor.json": {
+          "sha256": "3b6882c2b0600c899184812306ebdd54a6939c943f818cff1b56c37c8c80318c",
+          "paths": [
+            "outputs/matched-v1/train/baseline-50/checkpoints/002000/pretrained_model/policy_postprocessor.json"
+          ]
+        },
+        "act/act-baseline-50-2000/policy_postprocessor_step_0_unnormalizer_processor.safetensors": {
+          "sha256": "4d5b42bf79f1601215124e80976f6474cfdbc2c23df2ad82daac5c55c6eafaec",
+          "paths": [
+            "outputs/matched-v1/train/baseline-50/checkpoints/002000/pretrained_model/policy_postprocessor_step_0_unnormalizer_processor.safetensors"
+          ]
+        },
+        "act/act-baseline-50-2000/policy_preprocessor.json": {
+          "sha256": "becd812f1a941aec5b52c8a08548097c4fc016703075fad365da13561bc2c457",
+          "paths": [
+            "outputs/matched-v1/train/baseline-50/checkpoints/002000/pretrained_model/policy_preprocessor.json"
+          ]
+        },
+        "act/act-baseline-50-2000/policy_preprocessor_step_3_normalizer_processor.safetensors": {
+          "sha256": "4d5b42bf79f1601215124e80976f6474cfdbc2c23df2ad82daac5c55c6eafaec",
+          "paths": [
+            "outputs/matched-v1/train/baseline-50/checkpoints/002000/pretrained_model/policy_preprocessor_step_3_normalizer_processor.safetensors"
+          ]
+        },
+        "act/act-baseline-50-2000/train_config.json": {
+          "sha256": "7c969463b05b7ba98ee918f47d7f2e9ece1e6dde6c6023d1133d35f193b7d71c",
+          "paths": [
+            "outputs/matched-v1/train/baseline-50/checkpoints/002000/pretrained_model/train_config.json"
+          ]
+        },
+        "act/act-broader-50-10000/config.json": {
+          "sha256": "a38163d7154d7685d10c9aa8ca9b674cb67e2017d4706323c9c038c3755e6c4d",
+          "paths": [
+            "outputs/matched-v1/train/broader-50-10k/checkpoints/010000/pretrained_model/config.json"
+          ]
+        },
+        "act/act-broader-50-10000/model.safetensors": {
+          "sha256": "c14ae1aa4c3d023f5095258909eb0e3c561cf6e1f9d96092750aca2abda52215",
+          "paths": [
+            "outputs/matched-v1/train/broader-50-10k/checkpoints/010000/pretrained_model/model.safetensors"
+          ]
+        },
+        "act/act-broader-50-10000/policy_postprocessor.json": {
+          "sha256": "3b6882c2b0600c899184812306ebdd54a6939c943f818cff1b56c37c8c80318c",
+          "paths": [
+            "outputs/matched-v1/train/broader-50-10k/checkpoints/010000/pretrained_model/policy_postprocessor.json"
+          ]
+        },
+        "act/act-broader-50-10000/policy_postprocessor_step_0_unnormalizer_processor.safetensors": {
+          "sha256": "644661978bb011f62ff40081d0b520026111df24ab06de75135e633fd63e010a",
+          "paths": [
+            "outputs/matched-v1/train/broader-50-10k/checkpoints/010000/pretrained_model/policy_postprocessor_step_0_unnormalizer_processor.safetensors"
+          ]
+        },
+        "act/act-broader-50-10000/policy_preprocessor.json": {
+          "sha256": "becd812f1a941aec5b52c8a08548097c4fc016703075fad365da13561bc2c457",
+          "paths": [
+            "outputs/matched-v1/train/broader-50-10k/checkpoints/010000/pretrained_model/policy_preprocessor.json"
+          ]
+        },
+        "act/act-broader-50-10000/policy_preprocessor_step_3_normalizer_processor.safetensors": {
+          "sha256": "644661978bb011f62ff40081d0b520026111df24ab06de75135e633fd63e010a",
+          "paths": [
+            "outputs/matched-v1/train/broader-50-10k/checkpoints/010000/pretrained_model/policy_preprocessor_step_3_normalizer_processor.safetensors"
+          ]
+        },
+        "act/act-broader-50-10000/train_config.json": {
+          "sha256": "fcdd08ed7327ad5b3216446859f4d00bf181e5fc1166374af33276b21595fabf",
+          "paths": [
+            "outputs/matched-v1/train/broader-50-10k/checkpoints/010000/pretrained_model/train_config.json"
+          ]
+        },
+        "act/act-broader-50-2000/config.json": {
+          "sha256": "954279c51626cf361c85760d36de0f38183cc8c12fc5c3489972fa03822583cf",
+          "paths": [
+            "outputs/matched-v1/train/broader-50/checkpoints/002000/pretrained_model/config.json"
+          ]
+        },
+        "act/act-broader-50-2000/model.safetensors": {
+          "sha256": "1d96902d1bc75c6c0b4db3abcbdda0ae7d12258d137676b532fc3f768b4614e4",
+          "paths": [
+            "outputs/matched-v1/train/broader-50/checkpoints/002000/pretrained_model/model.safetensors"
+          ]
+        },
+        "act/act-broader-50-2000/policy_postprocessor.json": {
+          "sha256": "3b6882c2b0600c899184812306ebdd54a6939c943f818cff1b56c37c8c80318c",
+          "paths": [
+            "outputs/matched-v1/train/broader-50/checkpoints/002000/pretrained_model/policy_postprocessor.json"
+          ]
+        },
+        "act/act-broader-50-2000/policy_postprocessor_step_0_unnormalizer_processor.safetensors": {
+          "sha256": "644661978bb011f62ff40081d0b520026111df24ab06de75135e633fd63e010a",
+          "paths": [
+            "outputs/matched-v1/train/broader-50/checkpoints/002000/pretrained_model/policy_postprocessor_step_0_unnormalizer_processor.safetensors"
+          ]
+        },
+        "act/act-broader-50-2000/policy_preprocessor.json": {
+          "sha256": "becd812f1a941aec5b52c8a08548097c4fc016703075fad365da13561bc2c457",
+          "paths": [
+            "outputs/matched-v1/train/broader-50/checkpoints/002000/pretrained_model/policy_preprocessor.json"
+          ]
+        },
+        "act/act-broader-50-2000/policy_preprocessor_step_3_normalizer_processor.safetensors": {
+          "sha256": "644661978bb011f62ff40081d0b520026111df24ab06de75135e633fd63e010a",
+          "paths": [
+            "outputs/matched-v1/train/broader-50/checkpoints/002000/pretrained_model/policy_preprocessor_step_3_normalizer_processor.safetensors"
+          ]
+        },
+        "act/act-broader-50-2000/train_config.json": {
+          "sha256": "5e01db63ba6ef0dbb142c56bbe0638efb301537c1e913f2be0bc37641d46dbad",
+          "paths": [
+            "outputs/matched-v1/train/broader-50/checkpoints/002000/pretrained_model/train_config.json"
+          ]
+        },
+        "act/baseline/config.json": {
+          "sha256": "e23f931672613f62e68e2b9b176c68ccea6d5717a3d2efed920939663e9e1f1f",
+          "paths": [
+            "outputs/train/baseline/checkpoints/last/pretrained_model/config.json"
+          ]
+        },
+        "act/baseline/model.safetensors": {
+          "sha256": "5ea1116fdc03b67daf4a7fc7e6e5269844eceaf103e2ab3a3479e46a15e62b28",
+          "paths": [
+            "outputs/train/baseline/checkpoints/last/pretrained_model/model.safetensors"
+          ]
+        },
+        "act/baseline/policy_postprocessor.json": {
+          "sha256": "3b6882c2b0600c899184812306ebdd54a6939c943f818cff1b56c37c8c80318c",
+          "paths": [
+            "outputs/train/baseline/checkpoints/last/pretrained_model/policy_postprocessor.json"
+          ]
+        },
+        "act/baseline/policy_postprocessor_step_0_unnormalizer_processor.safetensors": {
+          "sha256": "e7c08286ca693a50f50a3676557f7ffe2008d966fd53d822d36ac417f6043e57",
+          "paths": [
+            "outputs/train/baseline/checkpoints/last/pretrained_model/policy_postprocessor_step_0_unnormalizer_processor.safetensors"
+          ]
+        },
+        "act/baseline/policy_preprocessor.json": {
+          "sha256": "becd812f1a941aec5b52c8a08548097c4fc016703075fad365da13561bc2c457",
+          "paths": [
+            "outputs/train/baseline/checkpoints/last/pretrained_model/policy_preprocessor.json"
+          ]
+        },
+        "act/baseline/policy_preprocessor_step_3_normalizer_processor.safetensors": {
+          "sha256": "e7c08286ca693a50f50a3676557f7ffe2008d966fd53d822d36ac417f6043e57",
+          "paths": [
+            "outputs/train/baseline/checkpoints/last/pretrained_model/policy_preprocessor_step_3_normalizer_processor.safetensors"
+          ]
+        },
+        "act/baseline/train_config.json": {
+          "sha256": "0bdec53128680a4f868e0ea8c1947ae05168026f2b5b8afb1122f9d6e515f802",
+          "paths": [
+            "outputs/train/baseline/checkpoints/last/pretrained_model/train_config.json"
+          ]
+        },
+        "act/baseline-10k/config.json": {
+          "sha256": "56ddb1778f0c4da46c465b0e2a6d45012173d4025827bc68947b71bdf99b450e",
+          "paths": [
+            "outputs/train/baseline-10k/checkpoints/last/pretrained_model/config.json"
+          ]
+        },
+        "act/baseline-10k/model.safetensors": {
+          "sha256": "e226b2c349d3db3f35b1b32e6b6d8992f3d52f6d3c98933e98774ee2089c5f2d",
+          "paths": [
+            "outputs/train/baseline-10k/checkpoints/last/pretrained_model/model.safetensors"
+          ]
+        },
+        "act/baseline-10k/policy_postprocessor.json": {
+          "sha256": "3b6882c2b0600c899184812306ebdd54a6939c943f818cff1b56c37c8c80318c",
+          "paths": [
+            "outputs/train/baseline-10k/checkpoints/last/pretrained_model/policy_postprocessor.json"
+          ]
+        },
+        "act/baseline-10k/policy_postprocessor_step_0_unnormalizer_processor.safetensors": {
+          "sha256": "e7c08286ca693a50f50a3676557f7ffe2008d966fd53d822d36ac417f6043e57",
+          "paths": [
+            "outputs/train/baseline-10k/checkpoints/last/pretrained_model/policy_postprocessor_step_0_unnormalizer_processor.safetensors"
+          ]
+        },
+        "act/baseline-10k/policy_preprocessor.json": {
+          "sha256": "becd812f1a941aec5b52c8a08548097c4fc016703075fad365da13561bc2c457",
+          "paths": [
+            "outputs/train/baseline-10k/checkpoints/last/pretrained_model/policy_preprocessor.json"
+          ]
+        },
+        "act/baseline-10k/policy_preprocessor_step_3_normalizer_processor.safetensors": {
+          "sha256": "e7c08286ca693a50f50a3676557f7ffe2008d966fd53d822d36ac417f6043e57",
+          "paths": [
+            "outputs/train/baseline-10k/checkpoints/last/pretrained_model/policy_preprocessor_step_3_normalizer_processor.safetensors"
+          ]
+        },
+        "act/baseline-10k/train_config.json": {
+          "sha256": "8999bd61519a13c0ffca119bb6248f333fdb794bb8aa841cd0790d81a63a9f14",
+          "paths": [
+            "outputs/train/baseline-10k/checkpoints/last/pretrained_model/train_config.json"
+          ]
+        },
+        "act/broader/config.json": {
+          "sha256": "4dcf5fba542486c8347fda69c24137876573f77705af6ba49e997e872e0df529",
+          "paths": [
+            "outputs/train/broader/checkpoints/last/pretrained_model/config.json"
+          ]
+        },
+        "act/broader/model.safetensors": {
+          "sha256": "3eb9bc894ab918de47d019766058cead74a3947b10bdfd69f20950d1940deb99",
+          "paths": [
+            "outputs/train/broader/checkpoints/last/pretrained_model/model.safetensors"
+          ]
+        },
+        "act/broader/policy_postprocessor.json": {
+          "sha256": "3b6882c2b0600c899184812306ebdd54a6939c943f818cff1b56c37c8c80318c",
+          "paths": [
+            "outputs/train/broader/checkpoints/last/pretrained_model/policy_postprocessor.json"
+          ]
+        },
+        "act/broader/policy_postprocessor_step_0_unnormalizer_processor.safetensors": {
+          "sha256": "1549531120d44db7728fa8e157c779f309398345d95eb0e4927c70a054eeec08",
+          "paths": [
+            "outputs/train/broader/checkpoints/last/pretrained_model/policy_postprocessor_step_0_unnormalizer_processor.safetensors"
+          ]
+        },
+        "act/broader/policy_preprocessor.json": {
+          "sha256": "b68d6354d055fc2035aafc6303f47572c88c22c8d47bae62f30e832802df4f48",
+          "paths": [
+            "outputs/train/broader/checkpoints/last/pretrained_model/policy_preprocessor.json"
+          ]
+        },
+        "act/broader/policy_preprocessor_step_3_normalizer_processor.safetensors": {
+          "sha256": "1549531120d44db7728fa8e157c779f309398345d95eb0e4927c70a054eeec08",
+          "paths": [
+            "outputs/train/broader/checkpoints/last/pretrained_model/policy_preprocessor_step_3_normalizer_processor.safetensors"
+          ]
+        },
+        "act/broader/train_config.json": {
+          "sha256": "8d1584a849e74442af02002cd5298fc0c5cf3bfb7ca7dcc92392f2ca6906aef3",
+          "paths": [
+            "outputs/train/broader/checkpoints/last/pretrained_model/train_config.json"
+          ]
+        },
+        "act/broader-10k/config.json": {
+          "sha256": "0ce3fb6b3cc4b0bf37d722332e3880d2d738fc742f5545f7f268a59a6e518ed7",
+          "paths": [
+            "outputs/train/broader-10k/checkpoints/last/pretrained_model/config.json"
+          ]
+        },
+        "act/broader-10k/model.safetensors": {
+          "sha256": "89a083d7c6785913f2550c09f6479c0a07d3f71654cbecba97a238df0def6487",
+          "paths": [
+            "outputs/train/broader-10k/checkpoints/last/pretrained_model/model.safetensors",
+            "outputs/matched-v1/corrected-broader-10k/checkpoint/model.safetensors"
+          ]
+        },
+        "act/broader-10k/policy_postprocessor.json": {
+          "sha256": "3b6882c2b0600c899184812306ebdd54a6939c943f818cff1b56c37c8c80318c",
+          "paths": [
+            "outputs/train/broader-10k/checkpoints/last/pretrained_model/policy_postprocessor.json"
+          ]
+        },
+        "act/broader-10k/policy_postprocessor_step_0_unnormalizer_processor.safetensors": {
+          "sha256": "1549531120d44db7728fa8e157c779f309398345d95eb0e4927c70a054eeec08",
+          "paths": [
+            "outputs/train/broader-10k/checkpoints/last/pretrained_model/policy_postprocessor_step_0_unnormalizer_processor.safetensors"
+          ]
+        },
+        "act/broader-10k/policy_preprocessor.json": {
+          "sha256": "b68d6354d055fc2035aafc6303f47572c88c22c8d47bae62f30e832802df4f48",
+          "paths": [
+            "outputs/train/broader-10k/checkpoints/last/pretrained_model/policy_preprocessor.json"
+          ]
+        },
+        "act/broader-10k/policy_preprocessor_step_3_normalizer_processor.safetensors": {
+          "sha256": "1549531120d44db7728fa8e157c779f309398345d95eb0e4927c70a054eeec08",
+          "paths": [
+            "outputs/train/broader-10k/checkpoints/last/pretrained_model/policy_preprocessor_step_3_normalizer_processor.safetensors"
+          ]
+        },
+        "act/broader-10k/train_config.json": {
+          "sha256": "79f224f3f3520c9b7a8b9887c804b51867d659f4ba73307b53e177ca1a2ffdd1",
+          "paths": [
+            "outputs/train/broader-10k/checkpoints/last/pretrained_model/train_config.json"
+          ]
+        },
+        "config.json": {
+          "sha256": "73988d2629c2d788440a38af0f8307923f4d12d8dd14366f30a02cec1ccbeaf2",
+          "paths": [
+            "outputs/matched-v1/packaged/targeted2/config.json"
+          ]
+        },
+        "model.safetensors": {
+          "sha256": "831444a9e96c76fb1979e2818030bfeb2fc0f943219e591cf28276fe3e764286",
+          "paths": [
+            "outputs/matched-v1/controls/targeted2/full.safetensors",
+            "outputs/matched-v1/packaged/targeted2/model.safetensors"
+          ]
+        },
+        "policy_postprocessor.json": {
+          "sha256": "4780d9d8245812fbb4686a4f1b10a2c2c300b7657941365cdf540916db9392bf",
+          "paths": [
+            "outputs/matched-v1/packaged/targeted2/policy_postprocessor.json"
+          ]
+        },
+        "policy_preprocessor.json": {
+          "sha256": "b5145f40a535b74d1ec2ec833c95457dafa6a480925e87c0b6decfaa05027289",
+          "paths": [
+            "outputs/matched-v1/packaged/targeted2/policy_preprocessor.json"
+          ]
+        },
+        "train_config.json": {
+          "sha256": "bef6967352c9e04799d76246aaddc5e49e23cce747df952ab590b5baef0c1be0",
+          "paths": [
+            "outputs/matched-v1/packaged/targeted2/train_config.json"
+          ]
+        },
+        "trajectory/baseline/config.json": {
+          "sha256": "73988d2629c2d788440a38af0f8307923f4d12d8dd14366f30a02cec1ccbeaf2",
+          "paths": [
+            "outputs/train/baseline-trajectory/checkpoints/last/pretrained_model/config.json"
+          ]
+        },
+        "trajectory/baseline/model.safetensors": {
+          "sha256": "a147ca84fcb97809a259535a0a4e2f8407f63a6ad8b888276acc7cec182a58a2",
+          "paths": [
+            "outputs/train/baseline-trajectory/checkpoints/last/pretrained_model/model.safetensors"
+          ]
+        },
+        "trajectory/baseline/policy_postprocessor.json": {
+          "sha256": "4780d9d8245812fbb4686a4f1b10a2c2c300b7657941365cdf540916db9392bf",
+          "paths": [
+            "outputs/train/baseline-trajectory/checkpoints/last/pretrained_model/policy_postprocessor.json"
+          ]
+        },
+        "trajectory/baseline/policy_preprocessor.json": {
+          "sha256": "b5145f40a535b74d1ec2ec833c95457dafa6a480925e87c0b6decfaa05027289",
+          "paths": [
+            "outputs/train/baseline-trajectory/checkpoints/last/pretrained_model/policy_preprocessor.json"
+          ]
+        },
+        "trajectory/baseline/train_config.json": {
+          "sha256": "9d4189c83e3a1b10fc7f9017043b4955b6192935f1e5155c37a80f0fa68de614",
+          "paths": [
+            "outputs/train/baseline-trajectory/checkpoints/last/pretrained_model/train_config.json"
+          ]
+        },
+        "trajectory/baseline-50/config.json": {
+          "sha256": "73988d2629c2d788440a38af0f8307923f4d12d8dd14366f30a02cec1ccbeaf2",
+          "paths": [
+            "outputs/train/baseline-50-trajectory/checkpoints/last/pretrained_model/config.json"
+          ]
+        },
+        "trajectory/baseline-50/model.safetensors": {
+          "sha256": "5d2cea4db6a02cdab47b68419b75ec1b97199f75c33e952a7966d9d472bc12c0",
+          "paths": [
+            "outputs/train/baseline-50-trajectory/checkpoints/last/pretrained_model/model.safetensors"
+          ]
+        },
+        "trajectory/baseline-50/policy_postprocessor.json": {
+          "sha256": "4780d9d8245812fbb4686a4f1b10a2c2c300b7657941365cdf540916db9392bf",
+          "paths": [
+            "outputs/train/baseline-50-trajectory/checkpoints/last/pretrained_model/policy_postprocessor.json"
+          ]
+        },
+        "trajectory/baseline-50/policy_preprocessor.json": {
+          "sha256": "b5145f40a535b74d1ec2ec833c95457dafa6a480925e87c0b6decfaa05027289",
+          "paths": [
+            "outputs/train/baseline-50-trajectory/checkpoints/last/pretrained_model/policy_preprocessor.json"
+          ]
+        },
+        "trajectory/baseline-50/train_config.json": {
+          "sha256": "175800866888ea38b8619642ff77a5cb51be6277d865f642b930c8c9ed516bc6",
+          "paths": [
+            "outputs/train/baseline-50-trajectory/checkpoints/last/pretrained_model/train_config.json"
+          ]
+        },
+        "trajectory/broader/config.json": {
+          "sha256": "73988d2629c2d788440a38af0f8307923f4d12d8dd14366f30a02cec1ccbeaf2",
+          "paths": [
+            "outputs/train/broader-trajectory/checkpoints/last/pretrained_model/config.json"
+          ]
+        },
+        "trajectory/broader/model.safetensors": {
+          "sha256": "5baa865ede9a547716a7cf7f6e170421ce91a2e44b76c985a752133a76a47e41",
+          "paths": [
+            "outputs/train/broader-trajectory/checkpoints/last/pretrained_model/model.safetensors"
+          ]
+        },
+        "trajectory/broader/policy_postprocessor.json": {
+          "sha256": "4780d9d8245812fbb4686a4f1b10a2c2c300b7657941365cdf540916db9392bf",
+          "paths": [
+            "outputs/train/broader-trajectory/checkpoints/last/pretrained_model/policy_postprocessor.json"
+          ]
+        },
+        "trajectory/broader/policy_preprocessor.json": {
+          "sha256": "b5145f40a535b74d1ec2ec833c95457dafa6a480925e87c0b6decfaa05027289",
+          "paths": [
+            "outputs/train/broader-trajectory/checkpoints/last/pretrained_model/policy_preprocessor.json"
+          ]
+        },
+        "trajectory/broader/train_config.json": {
+          "sha256": "f69c14bc325ebaa1c598039dbef10b34e60766dcbd3fca7913b1ba8cda403405",
+          "paths": [
+            "outputs/train/broader-trajectory/checkpoints/last/pretrained_model/train_config.json"
+          ]
+        },
+        "trajectory/broader-50/config.json": {
+          "sha256": "73988d2629c2d788440a38af0f8307923f4d12d8dd14366f30a02cec1ccbeaf2",
+          "paths": [
+            "outputs/train/broader-50-trajectory/checkpoints/last/pretrained_model/config.json"
+          ]
+        },
+        "trajectory/broader-50/model.safetensors": {
+          "sha256": "c4e75217fe486bf3efe3b3c2d9183406c42c4ebf2c3110642afc223acf2392cf",
+          "paths": [
+            "outputs/train/broader-50-trajectory/checkpoints/last/pretrained_model/model.safetensors"
+          ]
+        },
+        "trajectory/broader-50/policy_postprocessor.json": {
+          "sha256": "4780d9d8245812fbb4686a4f1b10a2c2c300b7657941365cdf540916db9392bf",
+          "paths": [
+            "outputs/train/broader-50-trajectory/checkpoints/last/pretrained_model/policy_postprocessor.json"
+          ]
+        },
+        "trajectory/broader-50/policy_preprocessor.json": {
+          "sha256": "b5145f40a535b74d1ec2ec833c95457dafa6a480925e87c0b6decfaa05027289",
+          "paths": [
+            "outputs/train/broader-50-trajectory/checkpoints/last/pretrained_model/policy_preprocessor.json"
+          ]
+        },
+        "trajectory/broader-50/train_config.json": {
+          "sha256": "7479680f6dc7c819d6aee5ecc98c83421541131f482a280db58b0451967cd43d",
+          "paths": [
+            "outputs/train/broader-50-trajectory/checkpoints/last/pretrained_model/train_config.json"
+          ]
+        },
+        "trajectory/centroid/config.json": {
+          "sha256": "73988d2629c2d788440a38af0f8307923f4d12d8dd14366f30a02cec1ccbeaf2",
+          "paths": [
+            "outputs/matched-v1/packaged/centroid/config.json"
+          ]
+        },
+        "trajectory/centroid/model.safetensors": {
+          "sha256": "26152455e12616ddb223529bd75e51ccc1a4fd6838b3147c53651930c62dfd4e",
+          "paths": [
+            "outputs/matched-v1/fits/broader-50/centroid.safetensors",
+            "outputs/matched-v1/packaged/centroid/model.safetensors"
+          ]
+        },
+        "trajectory/centroid/policy_postprocessor.json": {
+          "sha256": "4780d9d8245812fbb4686a4f1b10a2c2c300b7657941365cdf540916db9392bf",
+          "paths": [
+            "outputs/matched-v1/packaged/centroid/policy_postprocessor.json"
+          ]
+        },
+        "trajectory/centroid/policy_preprocessor.json": {
+          "sha256": "b5145f40a535b74d1ec2ec833c95457dafa6a480925e87c0b6decfaa05027289",
+          "paths": [
+            "outputs/matched-v1/packaged/centroid/policy_preprocessor.json"
+          ]
+        },
+        "trajectory/centroid/train_config.json": {
+          "sha256": "d93278c74478de29e36f2d002f014c734d5f89fd8d64f3d8f9fef77d2d264f32",
+          "paths": [
+            "outputs/matched-v1/packaged/centroid/train_config.json"
+          ]
+        },
+        "trajectory/joint/config.json": {
+          "sha256": "73988d2629c2d788440a38af0f8307923f4d12d8dd14366f30a02cec1ccbeaf2",
+          "paths": [
+            "outputs/matched-v1/packaged/joint/config.json"
+          ]
+        },
+        "trajectory/joint/model.safetensors": {
+          "sha256": "6b92dbf91e3b2616104e8f9706856f3ff823a3b130cb506392155232da46d24e",
+          "paths": [
+            "outputs/matched-v1/fits/broader-50/joint.safetensors",
+            "outputs/matched-v1/packaged/joint/model.safetensors"
+          ]
+        },
+        "trajectory/joint/policy_postprocessor.json": {
+          "sha256": "4780d9d8245812fbb4686a4f1b10a2c2c300b7657941365cdf540916db9392bf",
+          "paths": [
+            "outputs/matched-v1/packaged/joint/policy_postprocessor.json"
+          ]
+        },
+        "trajectory/joint/policy_preprocessor.json": {
+          "sha256": "b5145f40a535b74d1ec2ec833c95457dafa6a480925e87c0b6decfaa05027289",
+          "paths": [
+            "outputs/matched-v1/packaged/joint/policy_preprocessor.json"
+          ]
+        },
+        "trajectory/joint/train_config.json": {
+          "sha256": "5e34f64a189fc48ffc6b2a9b53502fca334a029e8f4b34859b70397e2d5d9541",
+          "paths": [
+            "outputs/matched-v1/packaged/joint/train_config.json"
+          ]
+        },
+        "trajectory/mean/config.json": {
+          "sha256": "73988d2629c2d788440a38af0f8307923f4d12d8dd14366f30a02cec1ccbeaf2",
+          "paths": [
+            "outputs/matched-v1/packaged/mean/config.json"
+          ]
+        },
+        "trajectory/mean/model.safetensors": {
+          "sha256": "66e9f7efec80020914c2aafa4c15f982bc6eb1ec3e93f503bafe09c6d629ec89",
+          "paths": [
+            "outputs/matched-v1/fits/broader-50/mean.safetensors",
+            "outputs/matched-v1/packaged/mean/model.safetensors"
+          ]
+        },
+        "trajectory/mean/policy_postprocessor.json": {
+          "sha256": "4780d9d8245812fbb4686a4f1b10a2c2c300b7657941365cdf540916db9392bf",
+          "paths": [
+            "outputs/matched-v1/packaged/mean/policy_postprocessor.json"
+          ]
+        },
+        "trajectory/mean/policy_preprocessor.json": {
+          "sha256": "b5145f40a535b74d1ec2ec833c95457dafa6a480925e87c0b6decfaa05027289",
+          "paths": [
+            "outputs/matched-v1/packaged/mean/policy_preprocessor.json"
+          ]
+        },
+        "trajectory/mean/train_config.json": {
+          "sha256": "73133e5b649e4632e5991aa1f9c274e94e5ee9b30bc1e1426d7a614933129773",
+          "paths": [
+            "outputs/matched-v1/packaged/mean/train_config.json"
+          ]
+        },
+        "trajectory/random1/config.json": {
+          "sha256": "73988d2629c2d788440a38af0f8307923f4d12d8dd14366f30a02cec1ccbeaf2",
+          "paths": [
+            "outputs/matched-v1/packaged/random1/config.json"
+          ]
+        },
+        "trajectory/random1/model.safetensors": {
+          "sha256": "6447709d52174d0739dab26084ad62316ef6cd2f4c0b8262975a7584907656a8",
+          "paths": [
+            "outputs/matched-v1/controls/random1/full.safetensors",
+            "outputs/matched-v1/packaged/random1/model.safetensors"
+          ]
+        },
+        "trajectory/random1/policy_postprocessor.json": {
+          "sha256": "4780d9d8245812fbb4686a4f1b10a2c2c300b7657941365cdf540916db9392bf",
+          "paths": [
+            "outputs/matched-v1/packaged/random1/policy_postprocessor.json"
+          ]
+        },
+        "trajectory/random1/policy_preprocessor.json": {
+          "sha256": "b5145f40a535b74d1ec2ec833c95457dafa6a480925e87c0b6decfaa05027289",
+          "paths": [
+            "outputs/matched-v1/packaged/random1/policy_preprocessor.json"
+          ]
+        },
+        "trajectory/random1/train_config.json": {
+          "sha256": "759e9b87141c36c395b28252dec441a0a55ebe5499aaa4133c8a5650731f023a",
+          "paths": [
+            "outputs/matched-v1/packaged/random1/train_config.json"
+          ]
+        },
+        "trajectory/random2/config.json": {
+          "sha256": "73988d2629c2d788440a38af0f8307923f4d12d8dd14366f30a02cec1ccbeaf2",
+          "paths": [
+            "outputs/matched-v1/packaged/random2/config.json"
+          ]
+        },
+        "trajectory/random2/model.safetensors": {
+          "sha256": "ad812cd1825fd745c20483cde74c015d3daee9af55ee5a8f81a7e8abdd0f4971",
+          "paths": [
+            "outputs/matched-v1/controls/random2/full.safetensors",
+            "outputs/matched-v1/packaged/random2/model.safetensors"
+          ]
+        },
+        "trajectory/random2/policy_postprocessor.json": {
+          "sha256": "4780d9d8245812fbb4686a4f1b10a2c2c300b7657941365cdf540916db9392bf",
+          "paths": [
+            "outputs/matched-v1/packaged/random2/policy_postprocessor.json"
+          ]
+        },
+        "trajectory/random2/policy_preprocessor.json": {
+          "sha256": "b5145f40a535b74d1ec2ec833c95457dafa6a480925e87c0b6decfaa05027289",
+          "paths": [
+            "outputs/matched-v1/packaged/random2/policy_preprocessor.json"
+          ]
+        },
+        "trajectory/random2/train_config.json": {
+          "sha256": "71d11ae40a4274764f51ed92dbb8e20c66dbf88156498e6d7a71c9ee8a963f1c",
+          "paths": [
+            "outputs/matched-v1/packaged/random2/train_config.json"
+          ]
+        },
+        "trajectory/random3/config.json": {
+          "sha256": "73988d2629c2d788440a38af0f8307923f4d12d8dd14366f30a02cec1ccbeaf2",
+          "paths": [
+            "outputs/matched-v1/packaged/random3/config.json"
+          ]
+        },
+        "trajectory/random3/model.safetensors": {
+          "sha256": "3b16e6cc761c2a514c0013b6a06ff8ca7a9f8179bf7632961e61e1652dd28a97",
+          "paths": [
+            "outputs/matched-v1/controls/random3/full.safetensors",
+            "outputs/matched-v1/packaged/random3/model.safetensors"
+          ]
+        },
+        "trajectory/random3/policy_postprocessor.json": {
+          "sha256": "4780d9d8245812fbb4686a4f1b10a2c2c300b7657941365cdf540916db9392bf",
+          "paths": [
+            "outputs/matched-v1/packaged/random3/policy_postprocessor.json"
+          ]
+        },
+        "trajectory/random3/policy_preprocessor.json": {
+          "sha256": "b5145f40a535b74d1ec2ec833c95457dafa6a480925e87c0b6decfaa05027289",
+          "paths": [
+            "outputs/matched-v1/packaged/random3/policy_preprocessor.json"
+          ]
+        },
+        "trajectory/random3/train_config.json": {
+          "sha256": "073068e23e01029ee2256894f9eff877afaa79e5b2cf483beb08d05ec4a62d25",
+          "paths": [
+            "outputs/matched-v1/packaged/random3/train_config.json"
+          ]
+        },
+        "trajectory/targeted1/config.json": {
+          "sha256": "73988d2629c2d788440a38af0f8307923f4d12d8dd14366f30a02cec1ccbeaf2",
+          "paths": [
+            "outputs/matched-v1/packaged/targeted1/config.json"
+          ]
+        },
+        "trajectory/targeted1/model.safetensors": {
+          "sha256": "48f96425bd92f6abbe3b1171082aaf6c907249c619c11a3d5356ae9abea59ac6",
+          "paths": [
+            "outputs/matched-v1/controls/targeted1/full.safetensors",
+            "outputs/matched-v1/packaged/targeted1/model.safetensors"
+          ]
+        },
+        "trajectory/targeted1/policy_postprocessor.json": {
+          "sha256": "4780d9d8245812fbb4686a4f1b10a2c2c300b7657941365cdf540916db9392bf",
+          "paths": [
+            "outputs/matched-v1/packaged/targeted1/policy_postprocessor.json"
+          ]
+        },
+        "trajectory/targeted1/policy_preprocessor.json": {
+          "sha256": "b5145f40a535b74d1ec2ec833c95457dafa6a480925e87c0b6decfaa05027289",
+          "paths": [
+            "outputs/matched-v1/packaged/targeted1/policy_preprocessor.json"
+          ]
+        },
+        "trajectory/targeted1/train_config.json": {
+          "sha256": "a6482f143ec9528408ab56e6b0ab3fb8b819fccde7cae78ae8cc13729c58e30a",
+          "paths": [
+            "outputs/matched-v1/packaged/targeted1/train_config.json"
+          ]
+        },
+        "trajectory/targeted3/config.json": {
+          "sha256": "73988d2629c2d788440a38af0f8307923f4d12d8dd14366f30a02cec1ccbeaf2",
+          "paths": [
+            "outputs/matched-v1/packaged/targeted3/config.json"
+          ]
+        },
+        "trajectory/targeted3/model.safetensors": {
+          "sha256": "ea487e5caa01a962db52fdf4e5eca9fcb49ecde3219d5c7bb1e0f66cada2c4d8",
+          "paths": [
+            "outputs/matched-v1/controls/targeted3/full.safetensors",
+            "outputs/matched-v1/packaged/targeted3/model.safetensors"
+          ]
+        },
+        "trajectory/targeted3/policy_postprocessor.json": {
+          "sha256": "4780d9d8245812fbb4686a4f1b10a2c2c300b7657941365cdf540916db9392bf",
+          "paths": [
+            "outputs/matched-v1/packaged/targeted3/policy_postprocessor.json"
+          ]
+        },
+        "trajectory/targeted3/policy_preprocessor.json": {
+          "sha256": "b5145f40a535b74d1ec2ec833c95457dafa6a480925e87c0b6decfaa05027289",
+          "paths": [
+            "outputs/matched-v1/packaged/targeted3/policy_preprocessor.json"
+          ]
+        },
+        "trajectory/targeted3/train_config.json": {
+          "sha256": "aa470f969c49e3a73546105046cc89b5ed00d233bd42cdee8733c967b500a6e9",
+          "paths": [
+            "outputs/matched-v1/packaged/targeted3/train_config.json"
+          ]
+        }
+      }
+    },
+    {
+      "label": "Tables, traces and images",
+      "url": "https://huggingface.co/datasets/kantipTH/physical-ai26-cup-matched-evidence",
+      "revision": "d44bea2dd2c6da4968682e3d7a8d60d57154d657",
+      "group": "evidence",
+      "files": {
+        "openings.zip": {
+          "sha256": "0a759166c4cfb5232e34695e46aa3e68c16a3bc8fd4202fe2c97131a15d6408f",
+          "paths": [
+            "outputs/matched-release/openings.zip"
+          ]
+        },
+        "report.zip": {
+          "sha256": "3db8b63a4a7facbf15fedcbaa13873edf2fed7d17675a1e2ab01b181cb17560a",
+          "paths": [
+            "outputs/matched-release/report.zip"
+          ]
+        },
+        "sensors.zip": {
+          "sha256": "06ece42c5fc018448a571cb6fb04a00955e510c421a90c08d0237825812a27ce",
+          "paths": [
+            "outputs/matched-release/sensors.zip"
+          ]
+        },
+        "traces.zip": {
+          "sha256": "5b9d20116aed8f354254ff425fb68257453745854953a259d79eec6d795b741a",
+          "paths": [
+            "outputs/matched-release/traces.zip"
+          ]
+        },
+        "history.zip": {
+          "sha256": "db0ebcc92ec69e5be11955e9d7e870e1c06759c1e6942d85486d86aeebaccc6b",
+          "paths": [
+            "outputs/matched-release/history.zip"
+          ]
+        }
+      }
+    }
+  ]
+}
